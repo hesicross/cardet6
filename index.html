@@ -1,89 +1,783 @@
 <!DOCTYPE html>
-<html lang="uk" class="scroll-smooth motion-reduce:scroll-auto">
+<html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pit_Stop Lviv — Детейлінг студія | Хімчистка та полірування авто у Львові</title>
-  <meta name="description" content="Детейлінг, хімчистка салону, полірування кузова та кераміка у Львові. Прозорий прайс за класом авто. м. Львів, вул. Кузневича, 2, +38 (068) 790-42-69.">
-  <meta name="theme-color" content="#070709">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pit_Stop Lviv — детейлінг авто у Львові | Хімчистка та полірування</title>
+  <meta name="description" content="Детейлінг авто у Львові на вул. Кузневича, 2. Хімчистка салону, полірування кузова та захисні покриття. Розрахуйте вартість послуг Pit_Stop Lviv.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+
   <meta property="og:type" content="website">
   <meta property="og:locale" content="uk_UA">
-  <meta property="og:title" content="Pit_Stop Lviv — Детейлінг студія">
-  <meta property="og:description" content="Детейлінг, хімчистка та полірування авто у Львові. Прозорий прайс за класом автомобіля.">
-  <meta property="og:image" content="hero.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070709'/%3E%3Cpath d='M8 21V7h9a4.5 4.5 0 0 1 0 9h-5v5z' fill='%23FAFAFA'/%3E%3Cpath d='M8 24h16v3H8z' fill='%23DC2626'/%3E%3C/svg%3E">
+  <meta property="og:site_name" content="Pit_Stop Lviv">
+  <meta property="og:title" content="Pit_Stop Lviv — детейлінг авто у Львові | Хімчистка та полірування">
+  <meta property="og:description" content="Хімчистка салону, полірування кузова та захисні покриття на вул. Кузневича, 2. Розрахуйте вартість послуг онлайн.">
 
-  <!-- Chakra Petch не містить кирилиці, тому українські літери в заголовках бере Tektur (та сама гранована геометрія). -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141416'/%3E%3Cpath d='M6 24V8h7.5a5 5 0 0 1 0 10H10v6z M10 11.6v2.8h3.2a1.4 1.4 0 0 0 0-2.8z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M17 21h9v3h-9z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+  <link rel="preload" as="image" href="./hero.png" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=Tektur:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&display=swap">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            carbon: '#070709',
-            forge: '#111216',
-            ink: '#FAFAFA',
-            steel: '#A1A1AA',
-            crimson: { DEFAULT: '#DC2626', dark: '#B91C1C' }
-          },
-          fontFamily: {
-            display: ['"Chakra Petch"', 'Tektur', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif']
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              carbon: 'var(--color-bg)',
+              surface: 'var(--color-surface)',
+              line: 'var(--color-border)',
+              'line-strong': 'var(--color-border-strong)',
+              heading: 'var(--color-heading)',
+              muted: 'var(--color-text)'
+            },
+            fontFamily: {
+              display: ['Unbounded', 'system-ui', 'sans-serif'],
+              sans: ['Manrope', 'system-ui', 'sans-serif']
+            }
           }
         }
-      }
-    };
+      };
+    }
   </script>
 
   <style>
-    body { background-color: #070709; color: #FAFAFA; }
+    /* ---------- Токени ---------- */
+    :root {
+      --color-bg: #0B0B0C;
+      --color-surface: #141416;
+      --color-surface-hover: #19191C;
+      --color-border: #27272A;
+      --color-border-strong: #3F3F46;
+      --color-heading: #FFFFFF;
+      --color-text: #B3B3B8;
+      --color-accent: #DC2626;
 
-    /* Карбонове плетіння */
-    .weave {
-      background-image:
-        linear-gradient(45deg, rgba(255,255,255,.028) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.028) 75%),
-        linear-gradient(45deg, rgba(255,255,255,.028) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.028) 75%);
-      background-size: 10px 10px;
-      background-position: 0 0, 5px 5px;
-    }
-    .weave-fade {
-      -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
-      mask-image: linear-gradient(to bottom, #000 35%, transparent);
+      --font-display: 'Unbounded', system-ui, sans-serif;
+      --font-body: 'Manrope', system-ui, sans-serif;
+
+      --header-h: 68px;
+      --ease: 180ms ease-out;
     }
 
-    /* Стартові вогні в блоці «Як ми працюємо» */
-    .lamp {
-      width: 14px; height: 14px; border-radius: 9999px;
-      background: #1c1d22; border: 1px solid rgba(255,255,255,.14);
-      transition: background-color .18s, box-shadow .18s, border-color .18s;
-    }
-    .lamp.is-on { background: #DC2626; border-color: #EF4444; box-shadow: 0 0 12px rgba(220,38,38,.55); }
-
-    /* Відступ для фіксованої мобільної панелі */
-    .mobile-bar { padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
-    .calc-bar { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
-    .page-end { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     @media (min-width: 1024px) {
-      .calc-bar { bottom: 1.25rem; }
-      .page-end { padding-bottom: 0; }
+      :root { --header-h: 80px; }
     }
 
-    dialog::backdrop { background: rgba(0,0,0,.8); }
-    select { color-scheme: dark; }
-    :focus-visible { outline: 2px solid #FAFAFA; outline-offset: 3px; }
+    /* ---------- Основа ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    img { display: block; max-width: 100%; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .lightbox__stage img { object-fit: contain; }
+
+    html {
+      background: var(--color-bg);
+      color-scheme: dark;
+      scroll-padding-top: var(--header-h);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (min-width: 768px) {
+      body { font-size: 18px; }
+    }
+
+    [hidden] { display: none !important; }
+
+    ::selection { background: var(--color-heading); color: var(--color-bg); }
+
+    a, button, label, input, textarea { -webkit-tap-highlight-color: transparent; }
+
+    :focus-visible { outline: 2px solid var(--color-heading); outline-offset: 3px; }
+
+    .icon { display: inline-block; flex: none; width: 20px; height: 20px; }
+    .icon--sm { width: 16px; height: 16px; }
+    .icon--lg { width: 24px; height: 24px; }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 80;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: var(--color-heading);
+      color: var(--color-bg);
+      font-size: 16px;
+      font-weight: 700;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+
+    /* ---------- Типографіка ---------- */
+    .h1, .h2, .h3-display {
+      margin: 0;
+      color: var(--color-heading);
+      font-family: var(--font-display);
+      overflow-wrap: normal;
+      word-break: normal;
+      hyphens: none;
+    }
+    .h1 {
+      font-size: clamp(30px, 10.2vw, 40px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+    .h2 {
+      font-size: clamp(26px, 7.9vw, 32px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .h3-display {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 640px) {
+      .h1 { font-size: 48px; }
+      .h3-display { font-size: 22px; }
+    }
+    @media (min-width: 1024px) {
+      .h1 { font-size: clamp(48px, 4.3vw, 64px); }
+      .h2 { font-size: clamp(32px, 3.2vw, 44px); }
+    }
+
+    .tech-label {
+      margin: 0;
+      color: var(--color-text);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .tech-label__num {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .figure-num {
+      color: var(--color-heading);
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* ---------- Логотип ---------- */
+    .wordmark {
+      display: inline-grid;
+      min-height: 44px;
+      align-content: center;
+      color: var(--color-heading);
+      font-family: var(--font-display);
+      line-height: 1;
+      text-decoration: none;
+    }
+    .wordmark__main {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .wordmark__city {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-right: 1px;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    @media (min-width: 1024px) {
+      .wordmark__main { font-size: 23px; }
+    }
+
+    /* ---------- Кнопки ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 8px 24px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--color-heading);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--ease), border-color var(--ease);
+    }
+    .btn--primary { background-color: var(--color-accent); border-color: var(--color-accent); }
+    .btn--secondary { background-color: var(--color-bg); border-color: var(--color-border-strong); }
+    .btn[aria-busy="true"] { cursor: progress; }
+    .btn--compact { min-height: 44px; padding: 8px 20px; }
+
+    /* Кнопка з окремою коміркою під іконку */
+    .btn--split { align-items: stretch; justify-content: space-between; padding: 0; }
+    .btn__label { display: flex; flex: 1 1 auto; align-items: center; padding: 8px 20px; }
+    .btn__cell {
+      display: grid;
+      flex: none;
+      width: 56px;
+      place-items: center;
+      border-left: 1px solid var(--color-border-strong);
+      transition: border-color var(--ease);
+    }
+    .btn--primary .btn__cell { border-left-color: var(--color-bg); }
+    .btn__label { white-space: nowrap; }
+    @media (max-width: 359px) {
+      .btn--split { font-size: 15px; }
+      .btn--split .btn__label { padding: 8px 16px; }
+      .btn--split .btn__cell { width: 48px; }
+    }
+
+    @media (hover: hover) {
+      .btn:hover { border-color: var(--color-heading); }
+      .btn--secondary:hover { background-color: var(--color-surface-hover); }
+    }
+
+    .icon-btn {
+      display: inline-grid;
+      flex: none;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 6px;
+      background-color: var(--color-bg);
+      color: var(--color-heading);
+      cursor: pointer;
+      transition: background-color var(--ease), border-color var(--ease);
+    }
+    @media (hover: hover) {
+      .icon-btn:hover { border-color: var(--color-heading); background-color: var(--color-surface-hover); }
+    }
+
+    .text-link {
+      color: var(--color-heading);
+      text-decoration: underline;
+      text-decoration-color: var(--color-border-strong);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+      transition: text-decoration-color var(--ease);
+    }
+    .plain-link { color: var(--color-text); text-decoration: none; transition: color var(--ease); }
+    .plain-link--strong { color: var(--color-heading); }
+    @media (hover: hover) {
+      .text-link:hover { text-decoration-color: var(--color-accent); }
+      .plain-link:hover { color: var(--color-heading); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 6px; }
+    }
+
+    /* ---------- Шапка ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .site-header__bar { height: calc(var(--header-h) - 1px); }
+
+    .nav-link {
+      position: relative;
+      display: flex;
+      height: 100%;
+      align-items: center;
+      color: var(--color-text);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color var(--ease);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      background: transparent;
+      transition: background-color var(--ease);
+    }
+    .nav-link[aria-current] { color: var(--color-heading); }
+    .nav-link[aria-current]::after { background: var(--color-accent); }
+    @media (hover: hover) {
+      .nav-link:hover { color: var(--color-heading); }
+      .nav-link:not([aria-current]):hover::after { background: var(--color-border-strong); }
+    }
+
+    .mobile-panel {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      max-height: calc(100vh - var(--header-h));
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+    .mobile-link {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-heading);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .menu-btn[aria-expanded="false"] .menu-btn__close,
+    .menu-btn[aria-expanded="true"] .menu-btn__open { display: none; }
+
+    /* ---------- Рейтинг ---------- */
+    .rating {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: stretch;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: var(--color-surface);
+      color: var(--color-heading);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+      transition: border-color var(--ease);
+    }
+    .rating__cell { display: flex; align-items: center; gap: 8px; padding: 8px 16px; }
+    .rating__cell + .rating__cell { border-left: 1px solid var(--color-border); color: var(--color-text); }
+    .rating__score { font-size: 16px; font-weight: 800; }
+    .rating .icon { fill: currentColor; }
+    @media (hover: hover) {
+      .rating:hover { border-color: var(--color-border-strong); }
+    }
+
+    /* ---------- Фото ---------- */
+    .photo-frame {
+      position: relative;
+      display: block;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      color: var(--color-text);
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .is-missing .photo-fallback { display: flex; }
+    .is-missing img { display: none; }
+
+    /* ---------- Каркас шапки й першого екрана ----------
+       Tailwind із CDN застосовує класи вже після першого показу сторінки.
+       Ці правила повторюють розкладку верхньої частини, щоб вона не «стрибала». */
+    .site-header__bar, .hero { max-width: 1200px; margin: 0 auto; padding-right: 24px; padding-left: 24px; }
+    .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .header-nav, .header-actions { display: none; }
+    .header-nav ul { display: flex; height: 100%; gap: 32px; margin: 0; padding: 0; list-style: none; }
+    .header-nav li { height: 100%; }
+    .header-mobile { display: flex; align-items: center; gap: 8px; }
+    .hero { padding-top: 40px; padding-bottom: 64px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+    .hero-copy .h1 { margin-top: 32px; }
+    .hero-copy .h1 span { display: block; }
+    .hero-actions { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .hero-media .photo-frame { width: 100%; max-width: 465px; max-height: 620px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; }
+    @media (min-width: 640px) {
+      .hero { padding-top: 64px; }
+      .hero-actions { flex-flow: row wrap; }
+      .hero-media .photo-frame { margin-left: auto; }
+    }
+    @media (min-width: 768px) {
+      .hero { padding-bottom: 80px; }
+    }
+    @media (min-width: 1024px) {
+      .header-mobile { display: none; }
+      .header-nav { display: block; height: 100%; }
+      .header-actions { display: flex; align-items: center; gap: 24px; }
+      .hero { padding-bottom: 64px; }
+      .hero-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: center; }
+      .hero-copy { grid-column: span 7 / span 7; }
+      .hero-media { grid-column: span 5 / span 5; }
+      .hero-actions { margin-top: 40px; }
+    }
+    @media (min-width: 1280px) {
+      .header-nav ul { gap: 40px; }
+    }
+
+    /* ---------- Вибір класу авто ---------- */
+    .class-option { position: relative; display: block; min-width: 0; cursor: pointer; }
+    .class-option__input { position: absolute; top: 50%; right: 24px; width: 24px; height: 24px; margin: -12px 0 0; opacity: 0; cursor: pointer; }
+    .class-option__body {
+      display: grid;
+      height: 100%;
+      grid-template-columns: 32px minmax(0, 1fr) 24px;
+      column-gap: 14px;
+      align-items: center;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: var(--color-bg);
+      transition: border-color var(--ease), background-color var(--ease);
+    }
+    .class-option__letter {
+      color: var(--color-heading);
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .class-option__text {
+      min-width: 0;
+      color: var(--color-text);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      overflow-wrap: normal;
+      white-space: normal;
+      transition: color var(--ease);
+    }
+    .tick {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 6px;
+      color: transparent;
+      transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+    }
+    .class-option__input:checked + .class-option__body { border-color: var(--color-accent); background: var(--color-surface-hover); }
+    .class-option__input:checked + .class-option__body .class-option__text { color: var(--color-heading); }
+    .class-option__input:checked + .class-option__body .tick { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-heading); }
+    .class-option__input:focus-visible + .class-option__body { outline: 2px solid var(--color-heading); outline-offset: 3px; }
+    @media (min-width: 360px) {
+      .class-option__body { grid-template-columns: 40px minmax(0, 1fr) 24px; column-gap: 16px; }
+      .class-option__letter { font-size: 32px; }
+      .class-option__text { font-size: 16px; }
+    }
+    @media (hover: hover) {
+      .class-option:hover .class-option__input:not(:checked) + .class-option__body { border-color: var(--color-border-strong); background: var(--color-surface-hover); }
+    }
+
+    /* ---------- Перелік послуг ---------- */
+    .price-surface { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); overflow: hidden; }
+    .service-item + .service-item { border-top: 1px solid var(--color-border); }
+    .service-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      column-gap: 16px;
+      row-gap: 12px;
+      align-items: start;
+      padding: 20px;
+      cursor: pointer;
+      transition: background-color var(--ease);
+    }
+    .service-row.is-selected { background: var(--color-surface-hover); }
+    .service-check { position: relative; display: block; width: 24px; height: 24px; }
+    .service-check input {
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 6px;
+      background: var(--color-bg);
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      transition: background-color var(--ease), border-color var(--ease);
+    }
+    .service-check input:checked { border-color: var(--color-accent); background: var(--color-accent); }
+    .service-check .icon { position: absolute; top: 4px; left: 4px; color: var(--color-heading); opacity: 0; pointer-events: none; }
+    .service-check input:checked + .icon { opacity: 1; }
+    .service-name { display: block; color: var(--color-heading); font-size: 17px; font-weight: 700; line-height: 24px; }
+    .service-desc { display: block; margin-top: 4px; color: var(--color-text); font-size: 15px; line-height: 1.5; }
+
+    .price {
+      display: inline-flex;
+      grid-column: 2;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 24px;
+    }
+    .price__num {
+      color: var(--color-heading);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .price.is-on-request .price-prefix,
+    .price.is-on-request .price-currency { display: none; }
+    .price.is-on-request .price__num { font-family: var(--font-body); letter-spacing: 0; }
+
+    @media (min-width: 640px) {
+      .service-row { grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 24px; padding: 24px 32px; }
+      .service-name { font-size: 18px; }
+      .service-desc { max-width: 680px; font-size: 16px; }
+      .price { grid-column: 3; min-width: 160px; justify-content: flex-end; }
+      .price__num { min-width: 76px; font-size: 20px; text-align: right; }
+    }
+    @media (hover: hover) {
+      .service-row:hover { background: var(--color-surface-hover); }
+      .service-row:hover .service-check input:not(:checked) { border-color: var(--color-text); }
+    }
+
+    /* ---------- Підсумок ---------- */
+    .total { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; color: var(--color-heading); font-weight: 600; }
+    .total__num { font-size: 28px; font-weight: 700; line-height: 1.15; }
+    @media (min-width: 640px) {
+      .total__num { font-size: 36px; }
+    }
+    .total--form .total__num { font-size: 28px; }
+
+    /* ---------- Портфоліо ---------- */
+    .work { position: relative; display: flex; width: 100%; max-width: 465px; flex-direction: column; margin: 0; }
+    .work-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; }
+    .work-open::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+    .work-open:focus-visible { outline: none; }
+    .work-open:focus-visible::after { outline: 2px solid var(--color-heading); outline-offset: 4px; }
+    .work .photo-frame { border-bottom: 0; border-radius: 12px 12px 0 0; }
+    .work-caption {
+      display: grid;
+      flex: 1 1 auto;
+      grid-template-columns: minmax(0, 1fr) 24px;
+      column-gap: 16px;
+      align-content: start;
+      padding: 24px;
+      border: 1px solid var(--color-border);
+      border-radius: 0 0 12px 12px;
+      background: var(--color-surface);
+      transition: border-color var(--ease);
+    }
+    .work-caption .icon { color: var(--color-text); transition: color var(--ease); }
+    .work-title { margin: 0; color: var(--color-heading); font-size: 19px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+    .work-desc { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+    @media (hover: hover) {
+      .work:hover .work-caption { border-color: var(--color-border-strong); }
+      .work:hover .work-caption .icon { color: var(--color-heading); }
+    }
+
+    /* ---------- Етапи ---------- */
+    .step {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      column-gap: 16px;
+      align-items: start;
+      padding: 24px 0;
+      border-top: 1px solid var(--color-border);
+    }
+    .step:last-child { border-bottom: 1px solid var(--color-border); }
+    .step__num {
+      color: var(--color-text);
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .step__text { margin: 8px 0 0; max-width: 520px; }
+    @media (min-width: 640px) {
+      .step { grid-template-columns: 136px minmax(0, 1fr); padding: 32px 0; }
+      .step__num { font-size: 48px; }
+    }
+
+    /* ---------- Форма ---------- */
+    .field-label { display: block; margin: 0 0 8px; padding: 0; color: var(--color-heading); font-size: 16px; font-weight: 700; line-height: 1.5; }
+    .field-label__hint { color: var(--color-text); font-weight: 500; }
+    .field {
+      display: block;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 16px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 8px;
+      background: var(--color-surface-hover);
+      color: var(--color-heading);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.5;
+      transition: border-color var(--ease);
+    }
+    textarea.field { min-height: 112px; resize: vertical; }
+    .field::placeholder { color: var(--color-text); opacity: 1; }
+    .field:focus { outline: none; border-color: var(--color-heading); }
+    .field:focus-visible { outline: 1px solid var(--color-heading); outline-offset: 0; }
+    .field[aria-invalid="true"] { border-color: var(--color-accent); }
+    .field:-webkit-autofill {
+      -webkit-text-fill-color: var(--color-heading);
+      box-shadow: 0 0 0 100px var(--color-surface-hover) inset;
+      caret-color: var(--color-heading);
+    }
+    @media (hover: hover) {
+      .field:hover:not(:focus):not([aria-invalid="true"]) { border-color: var(--color-text); }
+    }
+    .field-error { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; color: var(--color-heading); font-size: 15px; font-weight: 600; line-height: 1.4; }
+
+    .class-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 24px;
+      padding: 12px 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .chip {
+      display: inline-grid;
+      max-width: 100%;
+      min-height: 48px;
+      grid-template-columns: 20px minmax(0, 1fr);
+      column-gap: 8px;
+      align-items: center;
+      padding: 10px 12px 10px 10px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 8px;
+      background: var(--color-bg);
+      color: var(--color-heading);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--ease), border-color var(--ease);
+    }
+    @media (min-width: 640px) {
+      .chip { column-gap: 12px; padding: 10px 16px 10px 12px; }
+    }
+    .chip__mark {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border-radius: 4px;
+      transition: background-color var(--ease);
+    }
+    .chip__mark > * { grid-area: 1 / 1; }
+    .chip__check { opacity: 0; }
+    .chip[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-surface-hover); }
+    .chip[aria-pressed="true"] .chip__mark { background: var(--color-accent); }
+    .chip[aria-pressed="true"] .chip__plus { opacity: 0; }
+    .chip[aria-pressed="true"] .chip__check { opacity: 1; }
+    @media (hover: hover) {
+      .chip[aria-pressed="false"]:hover { border-color: var(--color-text); }
+    }
+
+    /* ---------- Діалоги ---------- */
+    dialog { color: var(--color-text); }
+    dialog::backdrop { background: var(--color-bg); opacity: 0.92; }
+
+    .request-dialog {
+      width: calc(100% - 32px);
+      max-width: 640px;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      overflow-y: auto;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 12px;
+      background: var(--color-surface);
+    }
+    .request-text {
+      margin: 0;
+      padding: 20px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: var(--color-bg);
+      color: var(--color-heading);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .lightbox {
+      width: 100%;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: var(--color-bg);
+    }
+    .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+    .lightbox__stage { position: relative; min-height: 0; margin: 0; touch-action: pan-y pinch-zoom; }
+    .lightbox__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .lightbox__panel { border-top: 1px solid var(--color-border); background: var(--color-surface); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
   </style>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "AutomotiveBusiness",
-    "name": "Pit_Stop Lviv — Детейлінг студія",
+    "@type": ["LocalBusiness", "AutomotiveBusiness"],
+    "name": "Pit_Stop Lviv",
+    "alternateName": "Детейлінг студія «Pit_Stop Lviv»",
+    "description": "Детейлінг-студія у Львові: хімчистка салону, полірування кузова та захисні покриття.",
     "telephone": "+380687904269",
-    "image": "hero.png",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "вул. Кузневича, 2",
@@ -94,819 +788,1238 @@
   </script>
 </head>
 
-<body class="bg-carbon font-sans text-ink antialiased">
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
 
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-black">Перейти до вмісту</a>
+  <!-- ==================== 1. ШАПКА ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__bar max-w-[1200px] mx-auto px-6 flex items-center justify-between gap-6">
 
-  <!-- ============ ШАПКА ============ -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/95 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-
-      <a href="#top" class="shrink-0 leading-none">
-        <span class="block whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide min-[380px]:text-xl sm:text-2xl">PIT<span class="text-crimson">_</span>STOP LVIV</span>
-        <span class="mt-1 block whitespace-nowrap text-xs text-zinc-300">Львів • вул. Кузневича, 2</span>
+      <a class="wordmark shrink-0" href="#top" aria-label="PIT_STOP LVIV, на початок сторінки">
+        <span class="wordmark__main" aria-hidden="true">PIT_STOP</span>
+        <span class="wordmark__city" aria-hidden="true"><span>L</span><span>V</span><span>I</span><span>V</span></span>
       </a>
 
-      <nav aria-label="Головна навігація" class="hidden lg:block">
-        <ul class="flex items-center gap-5 whitespace-nowrap text-sm font-medium text-zinc-200 xl:gap-8 xl:text-base">
-          <li><a class="transition hover:text-red-500" href="#pricing">Послуги та ціни</a></li>
-          <li><a class="transition hover:text-red-500" href="#works">Наші роботи</a></li>
-          <li><a class="transition hover:text-red-500" href="#process">Як ми працюємо</a></li>
-          <li><a class="transition hover:text-red-500" href="#contacts">Контакти</a></li>
+      <nav class="header-nav hidden lg:block h-full" aria-label="Головна навігація">
+        <ul class="flex h-full gap-8 xl:gap-10 m-0 p-0 list-none">
+          <li class="h-full"><a class="nav-link" href="#services" data-nav="services">Послуги</a></li>
+          <li class="h-full"><a class="nav-link" href="#portfolio" data-nav="portfolio">Роботи</a></li>
+          <li class="h-full"><a class="nav-link" href="#process" data-nav="process">Етапи</a></li>
+          <li class="h-full"><a class="nav-link" href="#contacts" data-nav="booking">Контакти</a></li>
         </ul>
       </nav>
 
-      <div class="flex shrink-0 items-center gap-2 min-[380px]:gap-3 xl:gap-6">
-        <a href="tel:+380687904269" class="hidden whitespace-nowrap text-sm font-medium text-zinc-200 transition hover:text-red-500 md:block md:text-base">+38 (068) 790-42-69</a>
-        <a href="#booking" class="hidden rounded-lg bg-crimson px-3 py-3 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-crimson-dark min-[350px]:block min-[380px]:px-4 xl:px-5 xl:text-base">Записатися</a>
-        <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Меню" class="grid h-11 w-11 place-items-center rounded-lg border border-white/10 text-zinc-200 transition hover:text-white lg:hidden">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="menuIcon" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <div class="header-actions hidden lg:flex items-center gap-6">
+        <a class="plain-link plain-link--strong whitespace-nowrap text-[15px] font-bold tabular-nums py-3" href="tel:+380687904269" data-link="phone">+38 (068) 790-42-69</a>
+        <a class="btn btn--primary btn--compact" href="#booking">Записатися</a>
+      </div>
+
+      <div class="header-mobile flex lg:hidden items-center gap-2">
+        <a class="icon-btn" href="tel:+380687904269" data-link="phone" aria-label="Зателефонувати: +38 (068) 790-42-69">
+          <i data-lucide="phone" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i>
+        </a>
+        <button class="icon-btn menu-btn" type="button" id="menuButton" aria-expanded="false" aria-controls="mobilePanel" aria-label="Відкрити меню">
+          <span class="menu-btn__open grid"><i data-lucide="menu" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i></span>
+          <span class="menu-btn__close grid"><i data-lucide="x" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i></span>
         </button>
       </div>
     </div>
 
-    <nav id="mobileMenu" aria-label="Мобільна навігація" class="hidden border-t border-white/10 lg:hidden">
-      <ul class="mx-auto max-w-7xl divide-y divide-white/10 px-4 text-lg font-medium text-zinc-100 sm:px-6">
-        <li><a class="block py-4" href="#pricing">Послуги та ціни</a></li>
-        <li><a class="block py-4" href="#works">Наші роботи</a></li>
-        <li><a class="block py-4" href="#process">Як ми працюємо</a></li>
-        <li><a class="block py-4" href="#contacts">Контакти</a></li>
-        <li><a class="block py-4" href="#booking">Записатися</a></li>
-        <li class="md:hidden"><a class="block py-4 text-red-500" href="tel:+380687904269">+38 (068) 790-42-69</a></li>
-      </ul>
+    <nav class="mobile-panel lg:hidden" id="mobilePanel" aria-label="Мобільна навігація" hidden>
+      <div class="max-w-[1200px] mx-auto px-6 pt-2 pb-6">
+        <ul class="m-0 p-0 list-none">
+          <li><a class="mobile-link" href="#services">Послуги</a></li>
+          <li><a class="mobile-link" href="#portfolio">Роботи</a></li>
+          <li><a class="mobile-link" href="#process">Етапи</a></li>
+          <li><a class="mobile-link" href="#contacts">Контакти</a></li>
+          <li><a class="mobile-link tabular-nums" href="tel:+380687904269" data-link="phone">+38 (068) 790-42-69</a></li>
+        </ul>
+        <a class="btn btn--primary w-full mt-6" href="#booking">Записатися</a>
+      </div>
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1" class="outline-none">
 
-    <!-- ============ ГОЛОВНИЙ ЕКРАН ============ -->
-    <section id="top" class="relative scroll-mt-24">
-      <div class="weave weave-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <!-- ==================== 2. ПЕРШИЙ ЕКРАН ==================== -->
+    <section id="top" aria-labelledby="hero-title">
+      <div class="hero max-w-[1200px] mx-auto px-6 pt-10 pb-16 sm:pt-16 md:pb-20 lg:py-16">
+        <div class="hero-grid grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-8 lg:items-center">
 
-      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-12">
+          <div class="hero-copy min-w-0 lg:col-span-7">
+            <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D1%96%D0%BD%D0%B3%20%D1%81%D1%82%D1%83%D0%B4%D1%96%D1%8F%20%C2%ABPit_Stop%20Lviv%C2%BB%2C%20%D0%B2%D1%83%D0%BB.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D0%B2%D0%B8%D1%87%D0%B0%2C%202%2C%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2&amp;query_place_id=ChIJL1_ZWYfnOkcRJzif4q7LuOc" target="_blank" rel="noopener noreferrer" data-link="reviews" aria-label="Переглянути 27 відгуків у Google, рейтинг 4.8">
+              <span class="rating__cell">
+                <span class="rating__score tabular-nums">4.8</span>
+                <i data-lucide="star" class="icon icon--sm" stroke-width="1.5" aria-hidden="true"></i>
+              </span>
+              <span class="rating__cell">27 відгуків у Google</span>
+            </a>
 
-        <div class="min-w-0 lg:col-span-7">
-          <a href="https://maps.app.goo.gl/UtY2is9w5zHrxTN78" target="_blank" rel="noopener noreferrer"
-             class="inline-flex origin-left items-center rounded-full border border-white/15 bg-forge px-4 py-2 text-sm font-medium text-zinc-200 transition-all duration-200 hover:scale-105 hover:text-red-500">
-            <span>Рейтинг 4.8 <span class="text-red-500">★</span> у Google (27 відгуків) • Львів</span>
-          </a>
+            <h1 class="h1 text-left mt-8" id="hero-title">
+              <span class="block">Детейлінг та</span>
+              <span class="block">захист авто</span>
+              <span class="block">у&nbsp;Львові</span>
+            </h1>
 
-          <h1 class="mt-6 font-display text-[2rem] font-bold uppercase leading-[1.08] text-ink min-[400px]:text-4xl sm:text-5xl xl:text-[3.5rem]">Детейлінг, хімчистка та полірування авто у&nbsp;Львові</h1>
-
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-steel sm:text-lg">Повний комплекс догляду за кузовом та салоном вашого авто. Прозорий прайс за класом автомобіля та зручний запис без очікувань.</p>
-
-          <div class="mt-8 max-w-2xl">
-            <div data-class-switcher="hero"></div>
-
-            <dl class="mt-3 grid grid-cols-3 divide-x divide-white/10 rounded-xl border border-white/10 bg-forge">
-              <div class="px-3 py-3 sm:px-4">
-                <dt class="text-xs text-steel sm:text-sm">Мийка + віск</dt>
-                <dd class="mt-1 whitespace-nowrap text-xs text-zinc-300 sm:text-sm">від <span data-price-of="wash" class="font-display text-lg font-bold text-ink sm:text-2xl">850</span> грн</dd>
-              </div>
-              <div class="px-3 py-3 sm:px-4">
-                <dt class="text-xs text-steel sm:text-sm">Хімчистка</dt>
-                <dd class="mt-1 whitespace-nowrap text-xs text-zinc-300 sm:text-sm">від <span data-price-of="interior" class="font-display text-lg font-bold text-ink sm:text-2xl">3 500</span> грн</dd>
-              </div>
-              <div class="px-3 py-3 sm:px-4">
-                <dt class="text-xs text-steel sm:text-sm">Полірування</dt>
-                <dd class="mt-1 whitespace-nowrap text-xs text-zinc-300 sm:text-sm">від <span data-price-of="polish" class="font-display text-lg font-bold text-ink sm:text-2xl">5 000</span> грн</dd>
-              </div>
-            </dl>
+            <div class="hero-actions flex flex-col sm:flex-row sm:flex-wrap gap-4 mt-8 lg:mt-10">
+              <a class="btn btn--primary btn--split" href="#services">
+                <span class="btn__label">Розрахувати вартість</span>
+                <span class="btn__cell"><i data-lucide="arrow-down-right" class="icon" stroke-width="1.5" aria-hidden="true"></i></span>
+              </a>
+              <a class="btn btn--secondary btn--split" href="#portfolio">
+                <span class="btn__label">Переглянути роботи</span>
+                <span class="btn__cell"><i data-lucide="images" class="icon" stroke-width="1.5" aria-hidden="true"></i></span>
+              </a>
+            </div>
           </div>
 
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="#pricing" class="inline-flex items-center justify-center rounded-lg bg-crimson px-7 py-4 text-base font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-crimson-dark">Розрахувати вартість</a>
+          <div class="hero-media min-w-0 lg:col-span-5">
+            <div class="photo-frame aspect-[3/4] max-h-[620px] w-full max-w-[465px] overflow-hidden rounded-xl sm:ml-auto" data-photo>
+              <img class="w-full h-full object-cover object-center" src="./hero.png" width="900" height="1200" alt="Чорний Mercedes-Benz C-Class у боксі детейлінг-студії Pit_Stop Lviv" loading="eager" fetchpriority="high" decoding="async">
+              <span class="photo-fallback"><i data-lucide="image-off" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i>Фото не завантажилося</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ПОСЛУГИ ТА ЦІНИ ==================== -->
+    <section id="services" class="border-t border-line" aria-labelledby="services-title">
+      <div class="max-w-[1200px] mx-auto px-6 py-16 md:py-20 lg:py-[120px]">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-8 lg:items-end">
+          <div class="min-w-0 lg:col-span-7">
+            <p class="tech-label"><span class="tech-label__num">01</span> / Послуги</p>
+            <h2 class="h2 text-left mt-6" id="services-title">Вартість послуг</h2>
+          </div>
+          <p class="m-0 max-w-[520px] lg:col-span-5">Оберіть клас авто та потрібні послуги. Орієнтовну вартість порахуємо одразу.</p>
+        </div>
+
+        <!-- Єдиний на сторінці вибір класу авто -->
+        <fieldset id="vehicle-class" class="m-0 mt-12 p-0 border-0 min-w-0 scroll-mt-8">
+          <legend class="tech-label p-0 mb-4">Клас автомобіля</legend>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 p-4 w-full rounded-xl border border-line bg-surface">
+            <label class="class-option">
+              <input class="class-option__input" type="radio" name="vehicleClass" value="S" autocomplete="off" checked>
+              <span class="class-option__body px-5 py-4">
+                <span class="class-option__letter">S</span>
+                <span class="class-option__text" data-class-description="S">Седан / Хетчбек</span>
+                <span class="tick"><i data-lucide="check" class="icon icon--sm" stroke-width="1.5" aria-hidden="true"></i></span>
+              </span>
+            </label>
+            <label class="class-option">
+              <input class="class-option__input" type="radio" name="vehicleClass" value="M" autocomplete="off">
+              <span class="class-option__body px-5 py-4">
+                <span class="class-option__letter">M</span>
+                <span class="class-option__text" data-class-description="M">Кросовер / Універсал</span>
+                <span class="tick"><i data-lucide="check" class="icon icon--sm" stroke-width="1.5" aria-hidden="true"></i></span>
+              </span>
+            </label>
+            <label class="class-option">
+              <input class="class-option__input" type="radio" name="vehicleClass" value="L" autocomplete="off">
+              <span class="class-option__body px-5 py-4">
+                <span class="class-option__letter">L</span>
+                <span class="class-option__text" data-class-description="L">Позашляховик / Мінівен</span>
+                <span class="tick"><i data-lucide="check" class="icon icon--sm" stroke-width="1.5" aria-hidden="true"></i></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="price-surface mt-4">
+          <ul class="m-0 p-0 list-none" id="serviceList" aria-label="Перелік послуг із цінами"></ul>
+
+          <noscript>
+            <p class="m-0 p-6">Щоб побачити ціни, увімкніть JavaScript або зателефонуйте: +38 (068) 790-42-69.</p>
+          </noscript>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 p-5 sm:p-8 border-t border-line-strong">
+            <div class="min-w-0">
+              <p class="m-0 text-[16px] font-semibold">Обрано послуг: <span class="text-heading tabular-nums" id="selectedCount">0</span></p>
+              <p class="m-0 mt-4 text-[16px]">Орієнтовна вартість</p>
+              <p class="total m-0 mt-1" data-total>
+                <span data-total-prefix hidden>від</span>
+                <span class="total__num figure-num" data-total-amount>0</span>
+                <span data-total-currency>грн</span>
+              </p>
+              <p class="m-0 mt-2 text-[16px]" data-total-note hidden>Частина послуг має ціну за запитом, тож суму потрібно уточнити.</p>
+            </div>
+            <div class="flex flex-col-reverse sm:flex-row gap-4">
+              <button class="btn btn--secondary" type="button" id="clearSelection">Очистити</button>
+              <a class="btn btn--primary btn--split" href="#booking">
+                <span class="btn__label">Перейти до запису</span>
+                <span class="btn__cell"><i data-lucide="arrow-down-right" class="icon" stroke-width="1.5" aria-hidden="true"></i></span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5">
-          <figure class="weave relative mx-auto aspect-[3/4] max-h-[620px] w-full max-w-[465px] overflow-hidden rounded-2xl border border-white/15 bg-forge shadow-2xl">
-            <span class="absolute inset-0 grid place-items-center font-display text-3xl font-bold uppercase text-white/10" aria-hidden="true">PIT_STOP</span>
-            <img src="hero.png" width="900" height="1200" fetchpriority="high" onerror="this.style.visibility='hidden'"
-                 alt="Чорний глянцевий Mercedes-Benz C-Class у боксі детейлінг-студії Pit_Stop Lviv"
-                 class="relative h-full w-full object-cover object-center">
-            <figcaption class="absolute bottom-4 left-4 flex items-center gap-2 rounded-lg border border-white/20 bg-black/55 px-3.5 py-2.5 text-sm font-medium text-white backdrop-blur-md">
-              <svg class="h-4 w-4 shrink-0 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500a7 7 0 1 0-14 0C5 14.700 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.300"/></svg>
-              м. Львів, вул. Кузневича, 2
+        <p class="m-0 mt-6 max-w-[640px] text-[16px]">Ціни вказано «від». Остаточну вартість узгоджуємо після огляду авто.</p>
+        <p class="sr-only" id="totalAnnouncement" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ПОРТФОЛІО ==================== -->
+    <section id="portfolio" class="border-t border-line" aria-labelledby="portfolio-title">
+      <div class="max-w-[1200px] mx-auto px-6 py-16 md:py-20 lg:py-[120px]">
+
+        <div class="max-w-[520px]">
+          <p class="tech-label"><span class="tech-label__num">02</span> / Портфоліо</p>
+          <h2 class="h2 text-left mt-6" id="portfolio-title">Наші роботи</h2>
+          <p class="m-0 mt-6">Приклади хімчистки, полірування та захисту автомобілів у нашій студії.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-10 md:gap-x-8 lg:gap-y-12 mt-12 lg:mt-16 md:pb-16 lg:pb-[88px]">
+
+          <figure class="work lg:col-span-5">
+            <button class="work-open" type="button" data-work aria-label="Відкрити фото: Комплексна хімчистка світлого салону">
+              <span class="photo-frame aspect-[3/4] max-h-[620px] max-w-[465px] w-full overflow-hidden" data-photo>
+                <img class="w-full h-full object-cover object-center" src="./work1.png" width="900" height="1200" alt="Світлі перфоровані сидіння після комплексної хімчистки салону" loading="lazy" decoding="async">
+                <span class="photo-fallback"><i data-lucide="image-off" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i>Фото не завантажилося</span>
+              </span>
+            </button>
+            <figcaption class="work-caption">
+              <p class="tech-label tabular-nums mb-3">01 / 04</p>
+              <i data-lucide="maximize-2" class="icon" stroke-width="1.5" aria-hidden="true"></i>
+              <h3 class="work-title text-left" data-work-title>Комплексна хімчистка світлого салону</h3>
+              <p class="work-desc col-span-2" data-work-desc>Делікатне очищення перфорованої шкіри та догляд за поверхнею сидінь.</p>
             </figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============ 1. ПРАЙС-КАЛЬКУЛЯТОР ============ -->
-    <section id="pricing" class="scroll-mt-[4.5rem] border-t border-white/10 py-16 lg:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <figure class="work lg:col-span-5 lg:col-start-8 md:top-16 lg:top-[88px]">
+            <button class="work-open" type="button" data-work aria-label="Відкрити фото: Audi A3 — Відновлювальне полірування кузова">
+              <span class="photo-frame aspect-[3/4] max-h-[620px] max-w-[465px] w-full overflow-hidden" data-photo>
+                <img class="w-full h-full object-cover object-center" src="./work2.png" width="900" height="1200" alt="Audi A3 після відновлювального полірування кузова" loading="lazy" decoding="async">
+                <span class="photo-fallback"><i data-lucide="image-off" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i>Фото не завантажилося</span>
+              </span>
+            </button>
+            <figcaption class="work-caption">
+              <p class="tech-label tabular-nums mb-3">02 / 04</p>
+              <i data-lucide="maximize-2" class="icon" stroke-width="1.5" aria-hidden="true"></i>
+              <h3 class="work-title text-left" data-work-title>Audi A3&nbsp;— Відновлювальне полірування кузова</h3>
+              <p class="work-desc col-span-2" data-work-desc>Полірування лакофарбового покриття для відновлення блиску кузова.</p>
+            </figcaption>
+          </figure>
 
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-5">
-            <h2 class="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl lg:text-5xl">Прайс-лист за класом авто</h2>
-            <p class="mt-4 max-w-md text-steel">Оберіть клас авто та позначте потрібні послуги: суму порахуємо одразу.</p>
-          </div>
-          <div class="lg:col-span-7">
-            <div data-class-switcher="pricing"></div>
-          </div>
-        </div>
+          <figure class="work lg:col-span-5 lg:col-start-1">
+            <button class="work-open" type="button" data-work aria-label="Відкрити фото: Porsche Taycan — Полірування та кераміка 9H">
+              <span class="photo-frame aspect-[3/4] max-h-[620px] max-w-[465px] w-full overflow-hidden" data-photo>
+                <img class="w-full h-full object-cover object-center" src="./work3.png" width="900" height="1200" alt="Porsche Taycan після полірування та нанесення керамічного покриття 9H" loading="lazy" decoding="async">
+                <span class="photo-fallback"><i data-lucide="image-off" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i>Фото не завантажилося</span>
+              </span>
+            </button>
+            <figcaption class="work-caption">
+              <p class="tech-label tabular-nums mb-3">03 / 04</p>
+              <i data-lucide="maximize-2" class="icon" stroke-width="1.5" aria-hidden="true"></i>
+              <h3 class="work-title text-left" data-work-title>Porsche Taycan&nbsp;— Полірування та кераміка 9H</h3>
+              <p class="work-desc col-span-2" data-work-desc>Багатоетапне полірування кузова та нанесення керамічного покриття.</p>
+            </figcaption>
+          </figure>
 
-        <div id="filters" role="group" aria-label="Категорія послуг" class="mt-10 flex flex-wrap gap-2"></div>
-
-        <ul id="serviceList" class="mt-6 grid gap-3 lg:grid-cols-2"></ul>
-
-        <!-- Панель калькулятора -->
-        <div id="calcBar" class="calc-bar group z-20 mt-6 rounded-xl border border-white/15 bg-[#18191f] p-4 shadow-2xl shadow-black/60 transition-colors duration-200 data-[active=true]:sticky data-[active=true]:border-red-500 data-[active=true]:bg-crimson sm:px-6 sm:py-5 lg:sticky">
-          <div class="flex items-center justify-between gap-4">
-            <div class="min-w-0">
-              <p class="text-sm font-medium text-zinc-200 group-data-[active=true]:text-white sm:text-base">Орієнтовна сума комплексу:
-                <span class="block whitespace-nowrap font-display text-2xl font-bold text-white sm:ml-1 sm:inline sm:text-3xl"><span id="calcTotal">0</span> грн</span>
-              </p>
-              <p id="calcNote" class="mt-0.5 hidden truncate text-sm text-zinc-300 group-data-[active=true]:text-white sm:block"></p>
-            </div>
-            <div class="flex shrink-0 items-center gap-1 sm:gap-3">
-              <button id="calcClear" type="button" class="hidden rounded-lg px-3 py-3 text-sm font-medium text-white underline-offset-4 hover:underline sm:group-data-[active=true]:block">Очистити</button>
-              <button id="calcTransfer" type="button" disabled class="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-zinc-400 sm:px-6 sm:text-base">Додати в заявку</button>
-            </div>
-          </div>
-        </div>
-        <p id="calcLive" class="sr-only" aria-live="polite"></p>
-
-        <p class="mt-5 text-sm text-steel">Ціни вказані «від». Остаточну вартість узгоджуємо після огляду авто.</p>
-      </div>
-    </section>
-
-    <!-- ============ 2. ГАЛЕРЕЯ ============ -->
-    <!-- data-services визначає, які послуги додадуться в заявку з вікна перегляду:
-         interior, polish, ceramic, engine, wash, lights, ozone, rain -->
-    <section id="works" class="scroll-mt-[4.5rem] border-t border-white/10 py-16 lg:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 class="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl lg:text-5xl">Приклади наших робіт</h2>
-
-        <div id="gallery" class="mt-10 grid gap-5 md:grid-cols-2 lg:gap-6">
-
-          <article data-work data-services="interior" class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111216] transition-colors hover:border-white/30">
-            <div class="weave relative aspect-[4/3] overflow-hidden">
-              <span class="absolute inset-0 grid place-items-center font-display text-2xl font-bold uppercase text-white/10" aria-hidden="true">PIT_STOP</span>
-              <img src="work1.png" loading="lazy" width="1200" height="900" onerror="this.style.visibility='hidden'" alt="Світлий салон із перфорованої шкіри після хімчистки" class="relative h-full w-full object-cover">
-            </div>
-            <div class="flex flex-1 items-start justify-between gap-4 border-t border-white/10 bg-[#111216] p-4 sm:p-5">
-              <div>
-                <h3 class="text-lg font-semibold"><button type="button" data-open class="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-white">Комплексна хімчистка світлого салону</button></h3>
-                <p data-desc class="mt-1 text-sm text-steel sm:text-base">Делікатне очищення перфорованої шкіри, живлення кондиціонером та відновлення заводської матовості сидінь.</p>
-              </div>
-              <svg class="mt-1 h-5 w-5 shrink-0 text-zinc-400 transition-colors group-hover:text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
-            </div>
-          </article>
-
-          <article data-work data-services="polish" class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111216] transition-colors hover:border-white/30">
-            <div class="weave relative aspect-[4/3] overflow-hidden">
-              <span class="absolute inset-0 grid place-items-center font-display text-2xl font-bold uppercase text-white/10" aria-hidden="true">PIT_STOP</span>
-              <img src="work2.png" loading="lazy" width="1200" height="900" onerror="this.style.visibility='hidden'" alt="Чорний глянцевий седан Audi A3 після полірування кузова" class="relative h-full w-full object-cover">
-            </div>
-            <div class="flex flex-1 items-start justify-between gap-4 border-t border-white/10 bg-[#111216] p-4 sm:p-5">
-              <div>
-                <h3 class="text-lg font-semibold"><button type="button" data-open class="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-white">Audi A3 — Відновлювальне полірування кузова</button></h3>
-                <p data-desc class="mt-1 text-sm text-steel sm:text-base">Видалення подряпин, павутиння та помутнінь лаку для глибокого дзеркального блиску.</p>
-              </div>
-              <svg class="mt-1 h-5 w-5 shrink-0 text-zinc-400 transition-colors group-hover:text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
-            </div>
-          </article>
-
-          <article data-work data-services="polish,ceramic" class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111216] transition-colors hover:border-white/30">
-            <div class="weave relative aspect-[4/3] overflow-hidden">
-              <span class="absolute inset-0 grid place-items-center font-display text-2xl font-bold uppercase text-white/10" aria-hidden="true">PIT_STOP</span>
-              <img src="work3.png" loading="lazy" width="1200" height="900" onerror="this.style.visibility='hidden'" alt="Червоний глянцевий Porsche Taycan після полірування та нанесення кераміки" class="relative h-full w-full object-cover">
-            </div>
-            <div class="flex flex-1 items-start justify-between gap-4 border-t border-white/10 bg-[#111216] p-4 sm:p-5">
-              <div>
-                <h3 class="text-lg font-semibold"><button type="button" data-open class="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-white">Porsche Taycan — Полірування та кераміка 9H</button></h3>
-                <p data-desc class="mt-1 text-sm text-steel sm:text-base">Багатоетапне полірування кузова та нанесення захисного керамічного покриття з гідрофобним ефектом.</p>
-              </div>
-              <svg class="mt-1 h-5 w-5 shrink-0 text-zinc-400 transition-colors group-hover:text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
-            </div>
-          </article>
-
-          <article data-work data-services="wash" class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111216] transition-colors hover:border-white/30">
-            <div class="weave relative aspect-[4/3] overflow-hidden">
-              <span class="absolute inset-0 grid place-items-center font-display text-2xl font-bold uppercase text-white/10" aria-hidden="true">PIT_STOP</span>
-              <img src="work4.png" loading="lazy" width="1200" height="900" onerror="this.style.visibility='hidden'" alt="Чорний глянцевий BMW X5 у боксі студії після мийки та нанесення воску" class="relative h-full w-full object-cover">
-            </div>
-            <div class="flex flex-1 items-start justify-between gap-4 border-t border-white/10 bg-[#111216] p-4 sm:p-5">
-              <div>
-                <h3 class="text-lg font-semibold"><button type="button" data-open class="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-white">BMW X5 — Комплексний детейлінг та твердий віск</button></h3>
-                <p data-desc class="mt-1 text-sm text-steel sm:text-base">Безпечна 3-фазна мийка кузова, очищення дисків, арок та фінішний захист преміальним воском.</p>
-              </div>
-              <svg class="mt-1 h-5 w-5 shrink-0 text-zinc-400 transition-colors group-hover:text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
-            </div>
-          </article>
+          <figure class="work lg:col-span-5 lg:col-start-8 md:top-16 lg:top-[88px]">
+            <button class="work-open" type="button" data-work aria-label="Відкрити фото: BMW X5 — Комплексний детейлінг та твердий віск">
+              <span class="photo-frame aspect-[3/4] max-h-[620px] max-w-[465px] w-full overflow-hidden" data-photo>
+                <img class="w-full h-full object-cover object-center" src="./work4.png" width="900" height="1200" alt="BMW X5 після комплексного детейлінгу та нанесення твердого воску" loading="lazy" decoding="async">
+                <span class="photo-fallback"><i data-lucide="image-off" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i>Фото не завантажилося</span>
+              </span>
+            </button>
+            <figcaption class="work-caption">
+              <p class="tech-label tabular-nums mb-3">04 / 04</p>
+              <i data-lucide="maximize-2" class="icon" stroke-width="1.5" aria-hidden="true"></i>
+              <h3 class="work-title text-left" data-work-title>BMW X5&nbsp;— Комплексний детейлінг та твердий віск</h3>
+              <p class="work-desc col-span-2" data-work-desc>Очищення кузова, дисків і арок із подальшим нанесенням захисного воску.</p>
+            </figcaption>
+          </figure>
 
         </div>
       </div>
     </section>
 
-    <!-- ============ 3. ЯК МИ ПРАЦЮЄМО ============ -->
-    <section id="process" class="scroll-mt-[4.5rem] border-t border-white/10 py-16 lg:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 class="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl lg:text-5xl">Як ми працюємо</h2>
+    <!-- ==================== 5. ЕТАПИ ==================== -->
+    <section id="process" class="border-t border-line" aria-labelledby="process-title">
+      <div class="max-w-[1200px] mx-auto px-6 py-16 md:py-20 lg:py-[120px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-8">
 
-        <ol id="steps" class="mt-10 grid overflow-hidden rounded-2xl border border-white/10 bg-forge md:grid-cols-2 lg:grid-cols-4">
-          <li class="p-6 lg:p-7">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-4xl font-bold text-ink">01</span>
-              <span class="flex gap-1.5" aria-hidden="true" data-lamps="1"></span>
-            </div>
-            <h3 class="mt-6 text-lg font-semibold">Огляд авто</h3>
-            <p class="mt-2 text-sm leading-relaxed text-steel sm:text-base">Разом з вами оглядаємо кузов і салон, фіксуємо подряпини, плями та стан лаку.</p>
-          </li>
-          <li class="border-t border-white/10 p-6 md:border-l md:border-t-0 lg:p-7">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-4xl font-bold text-ink">02</span>
-              <span class="flex gap-1.5" aria-hidden="true" data-lamps="2"></span>
-            </div>
-            <h3 class="mt-6 text-lg font-semibold">Підбір комплексу та ціни</h3>
-            <p class="mt-2 text-sm leading-relaxed text-steel sm:text-base">Радимо послуги під стан авто та погоджуємо вартість до початку робіт.</p>
-          </li>
-          <li class="border-t border-white/10 p-6 lg:border-l lg:border-t-0 lg:p-7">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-4xl font-bold text-ink">03</span>
-              <span class="flex gap-1.5" aria-hidden="true" data-lamps="3"></span>
-            </div>
-            <h3 class="mt-6 text-lg font-semibold">Виконання робіт</h3>
-            <p class="mt-2 text-sm leading-relaxed text-steel sm:text-base">Миємо, готуємо поверхні та виконуємо погоджений перелік послуг.</p>
-          </li>
-          <li class="border-t border-white/10 p-6 md:border-l lg:border-t-0 lg:p-7">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-4xl font-bold text-ink">04</span>
-              <span class="flex gap-1.5" aria-hidden="true" data-lamps="4"></span>
-            </div>
-            <h3 class="mt-6 text-lg font-semibold">Контроль та видача</h3>
-            <p class="mt-2 text-sm leading-relaxed text-steel sm:text-base">Перевіряємо результат, показуємо його вам і передаємо авто.</p>
-          </li>
-        </ol>
+          <div class="min-w-0 lg:col-span-4">
+            <p class="tech-label"><span class="tech-label__num">03</span> / Процес</p>
+            <h2 class="h2 text-left mt-6" id="process-title">Як ми працюємо</h2>
+            <p class="m-0 mt-6 max-w-[400px]">Від першого огляду до видачі автомобіля&nbsp;— узгоджуємо роботи та вартість разом із вами.</p>
+          </div>
+
+          <ol class="min-w-0 lg:col-span-7 lg:col-start-6 m-0 p-0 list-none">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">01</span>
+              <div>
+                <h3 class="h3-display text-left">Огляд авто</h3>
+                <p class="step__text">Разом оглядаємо кузов і салон, оцінюємо стан покриття та визначаємо, які роботи потрібні.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">02</span>
+              <div>
+                <h3 class="h3-display text-left">Узгодження вартості</h3>
+                <p class="step__text">Підбираємо послуги відповідно до стану автомобіля та погоджуємо вартість до початку робіт.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">03</span>
+              <div>
+                <h3 class="h3-display text-left">Виконання робіт</h3>
+                <p class="step__text">Готуємо поверхні та виконуємо погоджений перелік послуг.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">04</span>
+              <div>
+                <h3 class="h3-display text-left">Контроль і видача</h3>
+                <p class="step__text">Разом із вами перевіряємо результат і передаємо автомобіль.</p>
+              </div>
+            </li>
+          </ol>
+
+        </div>
       </div>
     </section>
 
-    <!-- ============ 4. ЗАПИС ============ -->
-    <section id="booking" class="scroll-mt-[4.5rem] border-t border-white/10 py-16 lg:py-24">
-      <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-x-10 lg:px-8">
+    <!-- ==================== 6. ЗАПИС І КОНТАКТИ ==================== -->
+    <section id="booking" class="border-t border-line" aria-labelledby="booking-title">
+      <div class="max-w-[1200px] mx-auto px-6 py-16 md:py-20 lg:py-[120px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-y-12 lg:gap-x-8">
 
-        <div class="lg:col-span-5">
-          <h2 class="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl lg:text-5xl">Запис на детейлінг</h2>
-          <p class="mt-4 max-w-md text-steel sm:text-lg">Залиште ім'я та номер. Зателефонуємо, уточнимо деталі та погодимо час візиту.</p>
-        </div>
+          <div class="min-w-0 lg:col-span-5 lg:row-start-1 lg:pr-8">
+            <p class="tech-label"><span class="tech-label__num">04</span> / Запис</p>
+            <h2 class="h2 text-left mt-6" id="booking-title">Запис у студію</h2>
+            <p class="m-0 mt-6 max-w-[400px]">Оберіть послуги та підготуйте заявку або зателефонуйте нам, щоб узгодити час візиту.</p>
+          </div>
 
-        <form id="bookingForm" novalidate class="rounded-2xl border border-white/10 bg-forge p-5 sm:p-8 lg:col-span-7">
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label for="fName" class="text-sm font-medium text-zinc-200">Ваше ім'я</label>
-              <input id="fName" name="name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="fNameErr" class="mt-2 block w-full rounded-lg border border-white/15 bg-carbon px-4 py-3.5 text-base text-ink placeholder:text-zinc-500 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500 aria-[invalid=true]:border-red-500">
-              <p id="fNameErr" class="mt-1.5 hidden text-sm text-red-400"></p>
-            </div>
-            <div>
-              <label for="fPhone" class="text-sm font-medium text-zinc-200">Номер телефону</label>
-              <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 (0__) ___-__-__" required aria-describedby="fPhoneErr" class="mt-2 block w-full rounded-lg border border-white/15 bg-carbon px-4 py-3.5 text-base text-ink placeholder:text-zinc-500 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500 aria-[invalid=true]:border-red-500">
-              <p id="fPhoneErr" class="mt-1.5 hidden text-sm text-red-400"></p>
-            </div>
-            <div class="sm:col-span-2">
-              <label for="fClass" class="text-sm font-medium text-zinc-200">Клас авто</label>
-              <div class="relative mt-2">
-                <select id="fClass" name="class" class="block w-full appearance-none rounded-lg border border-white/15 bg-carbon py-3.5 pl-4 pr-11 text-base text-ink focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"></select>
-                <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+          <!-- Форма -->
+          <form class="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 p-5 sm:p-8 lg:p-10 rounded-xl border border-line bg-surface" id="bookingForm" novalidate aria-labelledby="form-title">
+            <h3 class="h3-display text-left" id="form-title">Дані для запису</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+              <div class="min-w-0">
+                <label class="field-label" for="customerName">Ваше ім’я</label>
+                <input class="field" type="text" id="customerName" name="name" placeholder="Введіть ім’я" autocomplete="given-name" maxlength="60" required aria-describedby="customerNameError">
+                <div id="customerNameError" aria-live="polite"></div>
+              </div>
+              <div class="min-w-0">
+                <label class="field-label" for="customerPhone">Номер телефону</label>
+                <input class="field tabular-nums" type="tel" id="customerPhone" name="phone" placeholder="+38 (0__) ___-__-__" autocomplete="tel" inputmode="tel" maxlength="40" required aria-describedby="customerPhoneError">
+                <div id="customerPhoneError" aria-live="polite"></div>
               </div>
             </div>
+
+            <div class="mt-8" role="group" aria-labelledby="classSummaryLabel">
+              <p class="field-label" id="classSummaryLabel">Клас автомобіля</p>
+              <div class="class-summary">
+                <p class="m-0">
+                  <span class="text-heading font-bold">Клас <span id="bookingClass">S</span></span>
+                  <span class="ml-2 text-[16px]" id="bookingClassDescription">Седан / Хетчбек</span>
+                </p>
+                <a class="text-link text-[16px] font-semibold py-2.5" href="#vehicle-class">Змінити клас</a>
+              </div>
+            </div>
+
+            <fieldset class="m-0 mt-8 p-0 border-0 min-w-0" id="serviceFieldset" aria-describedby="servicesError">
+              <legend class="field-label">Оберіть послуги</legend>
+              <div class="flex flex-wrap gap-3" id="bookingChips"></div>
+              <div id="servicesError" aria-live="polite"></div>
+            </fieldset>
+
+            <div class="mt-8">
+              <label class="field-label" for="customerComment">Коментар <span class="field-label__hint">(за бажанням)</span></label>
+              <textarea class="field" id="customerComment" name="comment" rows="3" maxlength="500" placeholder="Марка авто, модель або побажання щодо запису"></textarea>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-line">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-x-6 gap-y-1">
+                <p class="m-0 text-heading font-bold">Орієнтовна вартість</p>
+                <p class="total total--form m-0" data-total>
+                  <span data-total-prefix hidden>від</span>
+                  <span class="total__num figure-num" data-total-amount>0</span>
+                  <span data-total-currency>грн</span>
+                </p>
+              </div>
+              <p class="m-0 mt-2 text-[16px]" data-total-note hidden>Частина послуг має ціну за запитом, тож суму потрібно уточнити.</p>
+              <p class="m-0 mt-2 text-[16px]">Остаточну вартість узгоджуємо після огляду автомобіля.</p>
+            </div>
+
+            <button class="btn btn--primary btn--split w-full mt-8" type="submit">
+              <span class="btn__label" id="submitLabel">Надіслати заявку</span>
+              <span class="btn__cell"><i data-lucide="send" class="icon" stroke-width="1.5" aria-hidden="true"></i></span>
+            </button>
+          </form>
+
+          <!-- Контакти -->
+          <div class="min-w-0 lg:col-span-5 lg:row-start-2 scroll-mt-8 lg:scroll-mt-[360px]" id="contacts">
+            <div class="flex gap-4 py-6 border-t border-line">
+              <i data-lucide="phone" class="icon icon--lg mt-1 text-muted" stroke-width="1.5" aria-hidden="true"></i>
+              <div class="min-w-0">
+                <p class="m-0 text-[16px]">Телефон</p>
+                <a class="plain-link plain-link--strong inline-block py-1.5 whitespace-nowrap text-[clamp(19px,6vw,26px)] font-extrabold leading-snug tabular-nums" href="tel:+380687904269" data-link="phone">+38 (068) 790-42-69</a>
+              </div>
+            </div>
+            <div class="flex gap-4 py-6 border-t border-b border-line">
+              <i data-lucide="map-pin" class="icon icon--lg mt-1 text-muted" stroke-width="1.5" aria-hidden="true"></i>
+              <div class="min-w-0">
+                <p class="m-0 text-[16px]">Адреса</p>
+                <address class="not-italic text-heading font-bold py-1">м. Львів, вул. Кузневича,&nbsp;2</address>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 mt-8">
+              <a class="btn btn--secondary btn--split" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%BC.%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%B2%D1%83%D0%BB.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D0%B2%D0%B8%D1%87%D0%B0%2C%202&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" data-link="route">
+                <span class="btn__label">Прокласти маршрут</span>
+                <span class="btn__cell"><i data-lucide="navigation" class="icon" stroke-width="1.5" aria-hidden="true"></i></span>
+              </a>
+              <a class="btn btn--secondary btn--split" href="https://www.instagram.com/pitstop_lviv/" target="_blank" rel="noopener noreferrer" data-link="instagram">
+                <span class="btn__label">Instagram</span>
+                <span class="btn__cell"><i data-lucide="instagram" class="icon" stroke-width="1.5" aria-hidden="true"></i></span>
+              </a>
+            </div>
           </div>
 
-          <fieldset class="mt-6">
-            <legend class="text-sm font-medium text-zinc-200">Обрані послуги</legend>
-            <div id="fServices" class="mt-3 flex flex-wrap gap-2"></div>
-          </fieldset>
-
-          <div class="mt-6 flex items-baseline justify-between gap-4 border-t border-white/10 pt-5">
-            <span id="fSumLabel" class="text-steel"></span>
-            <span id="fSum" class="whitespace-nowrap font-display text-2xl font-bold"><span id="fTotal">0</span> грн</span>
-          </div>
-
-          <!-- Пастка для ботів: люди це поле не бачать -->
-          <div class="absolute -left-[9999px]" aria-hidden="true"><label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-          <p id="formErr" role="alert" class="mt-5 hidden rounded-lg border border-red-500/40 bg-red-600/10 p-4 text-sm text-red-200"></p>
-
-          <button id="submitBtn" type="submit" class="mt-5 w-full rounded-lg bg-crimson px-6 py-4 text-base font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-crimson-dark disabled:cursor-wait disabled:opacity-70">Записатися</button>
-        </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ 5. КОНТАКТИ ТА ФУТЕР ============ -->
-  <footer id="contacts" class="page-end relative scroll-mt-[4.5rem] border-t border-white/10">
-    <div class="weave pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-      <h2 class="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl lg:text-5xl">Контакти</h2>
+  <!-- ==================== 7. ПІДВАЛ ==================== -->
+  <footer class="border-t border-line">
+    <div class="max-w-[1200px] mx-auto px-6 py-12 lg:py-16 text-[16px]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-10 gap-x-8">
 
-      <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
-        <address class="space-y-6 not-italic lg:col-span-6">
-          <div>
-            <p class="text-sm text-steel">Адреса</p>
-            <p class="mt-1 text-xl font-semibold sm:text-2xl">м. Львів, вул. Кузневича, 2</p>
-          </div>
-          <div>
-            <p class="text-sm text-steel">Телефон</p>
-            <a href="tel:+380687904269" class="mt-1 inline-block whitespace-nowrap font-display text-2xl font-bold transition hover:text-red-500 min-[360px]:text-3xl sm:text-4xl">+38 (068) 790-42-69</a>
-          </div>
-        </address>
-
-        <!-- Щоб кнопка «Прокласти маршрут» одразу відкривала навігацію до студії, вставте в її href:
-             https://www.google.com/maps/dir/?api=1&destination=49.8338933,23.9823586 -->
-        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-6 lg:justify-end">
-          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 rounded-lg bg-crimson px-6 py-3.5 font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-crimson-dark">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500a7 7 0 1 0-14 0C5 14.700 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.300"/></svg>
-            Прокласти маршрут
-          </a>
-          <a href="https://www.instagram.com/pitstop_lviv/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 rounded-lg border border-white/20 bg-carbon px-6 py-3.5 font-semibold transition hover:border-white/40 hover:bg-forge">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>
-            Instagram
-          </a>
+        <div class="lg:col-span-5">
+          <p class="m-0 font-display text-[18px] font-extrabold tracking-tight text-heading">PIT_STOP LVIV</p>
+          <p class="m-0 mt-3">м. Львів, вул. Кузневича,&nbsp;2</p>
         </div>
+
+        <nav class="lg:col-span-3" aria-label="Навігація в підвалі">
+          <ul class="m-0 p-0 list-none -my-2.5">
+            <li><a class="plain-link inline-block py-2.5" href="#services">Послуги</a></li>
+            <li><a class="plain-link inline-block py-2.5" href="#portfolio">Роботи</a></li>
+            <li><a class="plain-link inline-block py-2.5" href="#contacts">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <ul class="lg:col-span-4 m-0 p-0 list-none -my-2.5">
+          <li><a class="plain-link plain-link--strong inline-block py-2.5 font-bold tabular-nums" href="tel:+380687904269" data-link="phone">+38 (068) 790-42-69</a></li>
+          <li><a class="plain-link inline-block py-2.5" href="https://www.instagram.com/pitstop_lviv/" target="_blank" rel="noopener noreferrer" data-link="instagram">Instagram</a></li>
+          <li><a class="plain-link inline-block py-2.5" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%BC.%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%B2%D1%83%D0%BB.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D0%B2%D0%B8%D1%87%D0%B0%2C%202&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" data-link="route">Прокласти маршрут</a></li>
+        </ul>
       </div>
 
-      <p class="mt-14 border-t border-white/10 pt-6 text-sm text-steel">Pit_Stop Lviv — Детейлінг студія</p>
+      <div class="flex items-center justify-between gap-6 mt-12 pt-6 border-t border-line">
+        <p class="m-0 text-[15px]">© <span id="currentYear">2027</span> Pit_Stop Lviv. Усі права захищені.</p>
+        <a class="icon-btn" href="#top" aria-label="На початок сторінки"><i data-lucide="arrow-up" class="icon" stroke-width="1.5" aria-hidden="true"></i></a>
+      </div>
     </div>
   </footer>
 
-  <!-- ============ МОБІЛЬНА ПАНЕЛЬ ============ -->
-  <div class="mobile-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-3 border-t border-white/10 bg-[#070709]/95 px-4 pt-3 backdrop-blur lg:hidden">
-    <a href="tel:+380687904269" class="flex items-center justify-center rounded-lg border border-white/20 px-1 py-3 text-sm font-semibold min-[360px]:text-[15px]">Зателефонувати</a>
-    <a href="#pricing" class="flex items-center justify-center rounded-lg bg-crimson px-1 py-3 text-sm font-semibold min-[360px]:text-[15px] text-white">Розрахувати ціну</a>
-  </div>
-
-  <!-- ============ ПЕРЕГЛЯД ФОТО ============ -->
-  <dialog id="lightbox" aria-labelledby="lbTitle" class="m-0 h-[100dvh] max-h-none w-screen max-w-none flex-col bg-black text-ink open:flex">
-    <div class="flex items-center justify-between px-4 py-3 sm:px-6">
-      <p id="lbCount" class="font-display text-lg font-bold text-zinc-300"></p>
-      <button id="lbClose" type="button" aria-label="Закрити" class="grid h-11 w-11 place-items-center rounded-lg border border-white/15 transition hover:bg-white/10">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
+  <!-- ==================== ПЕРЕГЛЯД ФОТО ==================== -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+    <div class="w-full max-w-[1200px] mx-auto flex items-center justify-between gap-6 px-6 py-3">
+      <p class="tech-label tabular-nums" id="lightboxCounter" aria-live="polite">01 / 04</p>
+      <button class="icon-btn" type="button" id="lightboxClose" aria-label="Закрити перегляд"><i data-lucide="x" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i></button>
     </div>
-    <div id="lbStage" class="relative min-h-0 flex-1">
-      <img id="lbImg" alt="" class="absolute inset-0 h-full w-full object-contain">
-      <p id="lbMissing" class="absolute inset-0 hidden place-items-center text-steel">Фото не завантажилося</p>
-      <button id="lbPrev" type="button" aria-label="Попереднє фото" class="absolute left-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-lg border border-white/20 bg-black/60 transition hover:bg-black sm:left-6">
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-      </button>
-      <button id="lbNext" type="button" aria-label="Наступне фото" class="absolute right-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-lg border border-white/20 bg-black/60 transition hover:bg-black sm:right-6">
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
+    <div class="lightbox__stage" id="lightboxStage">
+      <img id="lightboxImage" alt="" decoding="async" hidden>
+      <span class="photo-fallback"><i data-lucide="image-off" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i>Фото не завантажилося</span>
     </div>
-    <div class="flex flex-col gap-4 border-t border-white/10 bg-forge p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
-      <div aria-live="polite">
-        <h2 id="lbTitle" class="text-lg font-semibold sm:text-xl"></h2>
-        <p id="lbDesc" class="mt-1 text-sm text-steel sm:text-base"></p>
+    <div class="lightbox__panel mt-3">
+      <div class="max-w-[1200px] mx-auto px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8">
+        <div class="min-w-0">
+          <h2 class="work-title text-left" id="lightboxTitle"></h2>
+          <p class="work-desc" id="lightboxDescription"></p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button class="icon-btn" type="button" id="lightboxPrev" aria-label="Попереднє фото"><i data-lucide="chevron-left" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i></button>
+          <button class="icon-btn" type="button" id="lightboxNext" aria-label="Наступне фото"><i data-lucide="chevron-right" class="icon icon--lg" stroke-width="1.5" aria-hidden="true"></i></button>
+        </div>
       </div>
-      <button id="lbBook" type="button" class="shrink-0 rounded-lg bg-crimson px-6 py-3.5 font-semibold text-white transition hover:bg-crimson-dark">Записатися на такий комплекс</button>
     </div>
   </dialog>
 
-  <!-- ============ ПІДТВЕРДЖЕННЯ ЗАЯВКИ ============ -->
-  <dialog id="result" aria-labelledby="resTitle" class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-white/15 bg-forge p-6 text-ink shadow-2xl sm:p-8">
-    <h2 id="resTitle" class="font-display text-2xl font-bold uppercase leading-tight sm:text-3xl"></h2>
-    <p id="resText" class="mt-3 text-steel"></p>
-    <dl id="resList" class="mt-6 divide-y divide-white/10 border-y border-white/10 text-sm sm:text-base"></dl>
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-      <button id="resClose" type="button" class="flex-1 rounded-lg bg-crimson px-6 py-3.5 font-semibold text-white transition hover:bg-crimson-dark">Зрозуміло</button>
-      <a href="tel:+380687904269" class="flex-1 rounded-lg border border-white/20 px-6 py-3.5 text-center font-semibold transition hover:bg-white/5">Зателефонувати</a>
+  <!-- ==================== РЕЗУЛЬТАТ НАДСИЛАННЯ ЗАЯВКИ ==================== -->
+  <dialog class="request-dialog" id="requestDialog" aria-labelledby="requestTitle" aria-describedby="requestHint">
+    <div class="p-5 sm:p-8">
+      <h2 class="h3-display text-left outline-none" id="requestTitle" tabindex="-1"></h2>
+      <p class="m-0 mt-4 text-[16px]" id="requestHint"></p>
+      <a class="plain-link plain-link--strong inline-block mt-2 py-2.5 text-[20px] font-extrabold tabular-nums" href="tel:+380687904269" data-link="phone" id="requestPhone" hidden>+38 (068) 790-42-69</a>
+      <div class="request-text mt-6" id="requestText" tabindex="0" role="group" aria-label="Текст заявки" hidden></div>
+      <button class="btn btn--primary w-full mt-6" type="button" id="requestClose">Закрити</button>
     </div>
   </dialog>
 
+  <!-- Шаблон рядка прайсу -->
+  <template id="serviceRowTemplate">
+    <li class="service-item">
+      <label class="service-row">
+        <span class="service-check">
+          <input type="checkbox" autocomplete="off">
+          <i data-lucide="check" class="icon icon--sm" stroke-width="1.5" aria-hidden="true"></i>
+        </span>
+        <span class="min-w-0">
+          <span class="service-name"></span>
+          <span class="service-desc"></span>
+        </span>
+        <span class="price">
+          <span class="price-prefix">від</span>
+          <span class="price__num"></span>
+          <span class="price-currency">грн</span>
+        </span>
+      </label>
+    </li>
+  </template>
+
+  <!-- Шаблон кнопки послуги у формі -->
+  <template id="serviceChipTemplate">
+    <button class="chip" type="button" aria-pressed="false">
+      <span class="chip__mark">
+        <i data-lucide="plus" class="icon icon--sm chip__plus" stroke-width="1.5" aria-hidden="true"></i>
+        <i data-lucide="check" class="icon icon--sm chip__check" stroke-width="1.5" aria-hidden="true"></i>
+      </span>
+      <span class="chip__text min-w-0"></span>
+    </button>
+  </template>
+
+  <!-- Шаблон повідомлення про помилку -->
+  <template id="fieldErrorTemplate">
+    <p class="field-error"><span></span></p>
+  </template>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script>
-    /* =====================================================================
-       НАЛАШТУВАННЯ TELEGRAM
-       1. Створіть бота в @BotFather і вставте токен.
-       2. Напишіть боту будь-що (або додайте його в групу) і вкажіть chat_id.
-       Поки хоча б одне поле порожнє, форма працює в демо-режимі й нічого не надсилає.
-       УВАГА: токен у цьому файлі видно кожному, хто відкриє код сторінки.
-       Використовуйте окремого бота лише для заявок. Надійніший варіант:
-       надсилати заявку на власний сервер, де токен прихований.
-       ===================================================================== */
-    const TELEGRAM_BOT_TOKEN = '';
-    const TELEGRAM_CHAT_ID = '';
-
-    /* ---------- Ціни та послуги ---------- */
-    // k — коефіцієнт у сотих: 100 = 1.0x, 120 = 1.2x, 145 = 1.45x
-    const CLASSES = {
-      S: { name: 'Седан / Хетчбек', k: 100,
-           car: 'M5 31c-2-5 0-9 6-10l20-3c8-6 15-9 26-9h8c10 0 17 3 24 9l17 2.500c7 1 9 5 8.500 10.500h-11.800a8.700 8.700 0 0 0-17.400 0H37.700a8.700 8.700 0 0 0-17.400 0ZM40 18h16v-6c-7 0-11 2-16 6Zm20 0h21c-5-4-10-6-16-6h-5Z' },
-      M: { name: 'Кросовер / Універсал', k: 120,
-           car: 'M5 31c-2-6-1-12 6-13.500L30 15C38 7.500 44 5 54 5h37c6 0 9 1.500 11.500 5l4 5.500 4.500 2.500c3 2 3.500 8 2 13h-9.800a8.700 8.700 0 0 0-17.400 0H37.700a8.700 8.700 0 0 0-17.400 0ZM38 15h18V8c-8 0-12 2-18 7Zm22 0h17V8H60Zm21 0h19l-3-5c-1-1.500-2-2-4-2H81Z' },
-      L: { name: 'Позашляховик / Мінівен', k: 145,
-           car: 'M5 31c-1.500-7-1-13 6-14l16-2.500 9-9C38 3.500 40 2.500 43 2.500h57c4 0 6 1 7.500 4l4.500 10c1.500 4 2 9 1.500 14.500h-10.800a8.700 8.700 0 0 0-17.400 0H37.700a8.700 8.700 0 0 0-17.400 0ZM34 14.500h20v-9H43ZM58 14.500h19v-9H58Zm23 0h23l-4-9H81Z' }
+    /* ============================================================
+       НАЛАШТУВАННЯ TELEGRAM-БОТА ДЛЯ ЗАЯВОК
+       Увага: токен у цьому файлі видно кожному, хто відкриє код сторінки.
+       Використовуйте окремого бота лише для заявок.
+       ============================================================ */
+    const TELEGRAM_CONFIG = {
+      BOT_TOKEN: "YOUR_BOT_TOKEN_HERE", // Вставте токен бота від @BotFather після оплати
+      CHAT_ID: "YOUR_CHAT_ID_HERE"      // Вставте ID чату або групи адміністратора
     };
 
-    const CATEGORIES = [
-      ['all', 'Усі послуги'],
-      ['body', 'Полірування та захист'],
-      ['cabin', 'Хімчистка та салон'],
-      ['extra', 'Додаткові послуги']
-    ];
+    (function () {
+      'use strict';
 
-    const SERVICES = [
-      { id: 'interior', cat: 'cabin', base: 3500, name: 'Комплексна хімчистка салону', short: 'Хімчистка салону',
-        desc: 'Глибоке очищення сидінь, стелі, килимового покриття, пластику та багажника від стелі до підлоги.' },
-      { id: 'polish', cat: 'body', base: 5000, name: 'Відновлювальне полірування кузова', short: 'Полірування кузова',
-        desc: 'Видалення подряпин, павутиння та помутнінь лаку для глибокого дзеркального блиску.' },
-      { id: 'ceramic', cat: 'body', base: 6500, name: 'Нанесення керамічного покриття 9H', short: 'Кераміка 9H',
-        desc: 'Стійкий захист ЛФП від реагентів та вигорання з потужним гідрофобним ефектом.' },
-      { id: 'engine', cat: 'extra', base: 900, name: 'Детейлінг моторного відсіку', short: 'Моторний відсік',
-        desc: 'Безпечне очищення двигуна та підкапотного простору діелектричними складами з консервацією.' },
-      { id: 'wash', cat: 'extra', base: 850, name: '3-фазна детейлінг-мийка + віск', short: 'Мийка + віск',
-        desc: 'Делікатне очищення кузова, дисків, арок, прибирання салону та захист твердим воском.' },
-      { id: 'lights', cat: 'body', base: 1000, name: 'Полірування та реставрація фар', short: 'Полірування фар',
-        desc: 'Відновлення прозорості оптики, покращення світла вночі та захист від піскострую.' },
-      { id: 'ozone', cat: 'cabin', base: 700, name: 'Озонація та антибактеріальна обробка', short: 'Озонація',
-        desc: 'Повне усунення неприємних запахів у салоні та системі кондиціонування.' },
-      { id: 'rain', cat: 'extra', base: 800, name: 'Покриття скла Антидощ', short: 'Антидощ',
-        desc: 'Покращення видимості під час дощу та легке очищення скла від бруду й льоду.' }
-    ];
+      /* ============================================================
+         1. КОНТАКТИ ТА ПОСИЛАННЯ
+         Щоб замінити адресу посилання на всій сторінці, змініть її тут.
+         ============================================================ */
+      const business = Object.freeze({
+        name: 'Pit_Stop Lviv',
+        links: Object.freeze({
+          phone: 'tel:+380687904269',
+          instagram: 'https://www.instagram.com/pitstop_lviv/',
+          reviews: 'https://www.google.com/maps/search/?api=1&query=%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D1%96%D0%BD%D0%B3%20%D1%81%D1%82%D1%83%D0%B4%D1%96%D1%8F%20%C2%ABPit_Stop%20Lviv%C2%BB%2C%20%D0%B2%D1%83%D0%BB.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D0%B2%D0%B8%D1%87%D0%B0%2C%202%2C%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2&query_place_id=ChIJL1_ZWYfnOkcRJzif4q7LuOc',
+          route: 'https://www.google.com/maps/dir/?api=1&destination=%D0%BC.%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%B2%D1%83%D0%BB.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D0%B2%D0%B8%D1%87%D0%B0%2C%202&travelmode=driving&dir_action=navigate'
+        })
+      });
 
-    /* ---------- Допоміжне ---------- */
-    const $ = (sel, root = document) => root.querySelector(sel);
-    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const state = { cls: 'S', cat: 'all', picked: new Set() };
-
-    const byId = id => SERVICES.find(s => s.id === id);
-    const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-    // Ціна за класом, округлена до 5 грн
-    const priceOf = (s, cls = state.cls) => Math.round(s.base * CLASSES[cls].k / 500) * 5;
-    const pickedList = () => SERVICES.filter(s => state.picked.has(s.id));
-    const total = () => pickedList().reduce((sum, s) => sum + priceOf(s), 0);
-
-    function plural(n, one, few, many) {
-      const d = n % 10, h = n % 100;
-      if (d === 1 && h !== 11) return one;
-      if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return few;
-      return many;
-    }
-
-    // Плавна зміна числа на місці: оновлюємо лише наявний текстовий вузол, елементи не перестворюємо
-    const shown = new WeakMap(), target = new WeakMap(), running = new WeakMap();
-    function setNumber(el, to) {
-      const write = n => { shown.set(el, n); el.firstChild.nodeValue = fmt(n); };
-      if (target.get(el) === to) return;
-      const from = shown.get(el) ?? to;
-      target.set(el, to);
-      cancelAnimationFrame(running.get(el));
-      if (reduceMotion || from === to) { write(to); return; }
-      const t0 = performance.now(), dur = 350;
-      const tick = t => {
-        const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
-        write(p === 1 ? to : Math.round(from + (to - from) * e));
-        if (p < 1) running.set(el, requestAnimationFrame(tick));
-      };
-      running.set(el, requestAnimationFrame(tick));
-    }
-
-    function goTo(id) {
-      $(id).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    }
-
-    /* ---------- Побудова інтерфейсу ---------- */
-    $$('[data-class-switcher]').forEach(box => {
-      const group = 'class-' + box.dataset.classSwitcher;
-      box.innerHTML = `
-        <fieldset>
-          <legend class="mb-3 text-sm font-medium text-zinc-200 sm:text-base">Клас вашого авто</legend>
-          <div class="grid grid-cols-3 gap-2 sm:gap-3">
-            ${Object.entries(CLASSES).map(([key, c]) => `
-              <label class="group relative flex cursor-pointer flex-col rounded-xl border border-white/10 bg-forge px-1.5 py-2.5 transition-colors hover:border-white/30 has-[:checked]:border-red-500 has-[:checked]:bg-red-600/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white min-[350px]:px-2.5 min-[380px]:p-3 sm:p-4">
-                <input type="radio" name="${group}" value="${key}" class="peer sr-only" ${key === state.cls ? 'checked' : ''}>
-                <span class="flex items-center justify-between gap-2 text-zinc-500 transition-colors peer-checked:text-red-500">
-                  <span class="font-display text-3xl font-bold leading-none sm:text-4xl">${key}</span>
-                  <svg class="w-11 min-[380px]:w-14 sm:w-24" viewBox="0 0 120 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${c.car}"/><circle cx="29" cy="31" r="6.500"/><circle cx="94" cy="31" r="6.500"/></svg>
-                </span>
-                <span class="mt-3 text-[10px] font-medium leading-snug text-zinc-300 peer-checked:text-white min-[350px]:text-[11px] min-[380px]:text-[12px] sm:text-[15px]">${c.name.replace(' / ', '<span class="sr-only sm:not-sr-only"> /</span><br>')}</span>
-              </label>`).join('')}
-          </div>
-        </fieldset>`;
-      box.addEventListener('change', e => setClass(e.target.value));
-    });
-
-    $('#filters').innerHTML = CATEGORIES.map(([key, label]) => `
-      <button type="button" data-cat="${key}" aria-pressed="${key === 'all'}" class="rounded-lg border border-white/10 bg-forge px-4 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black sm:text-base">${label}</button>`).join('');
-
-    $('#serviceList').innerHTML = SERVICES.map(s => `
-      <li data-cat="${s.cat}">
-        <label class="group relative flex h-full cursor-pointer gap-4 rounded-xl border border-white/10 bg-forge p-4 transition-colors hover:border-white/30 has-[:checked]:border-red-500 has-[:checked]:bg-red-600/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white sm:p-5">
-          <input type="checkbox" value="${s.id}" data-pick class="peer sr-only">
-          <span class="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-white/25 text-transparent transition-colors peer-checked:border-red-600 peer-checked:bg-crimson peer-checked:text-white" aria-hidden="true">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>
-          </span>
-          <span class="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:justify-between">
-            <span class="min-w-0">
-              <span class="block text-base font-semibold leading-snug text-ink sm:text-lg">${s.name}</span>
-              <span class="mt-1.5 block text-sm leading-relaxed text-steel">${s.desc}</span>
-            </span>
-            <span class="shrink-0 whitespace-nowrap text-sm text-zinc-300 sm:w-[7.625rem] sm:text-right">від <span data-price-of="${s.id}" class="inline-block font-display text-2xl font-bold text-ink sm:w-[4.3rem]">${fmt(s.base)}</span> грн</span>
-          </span>
-        </label>
-      </li>`).join('');
-
-    $('#fServices').innerHTML = SERVICES.map(s => `
-      <label class="relative cursor-pointer rounded-lg border border-white/15 px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/40 has-[:checked]:border-red-500 has-[:checked]:bg-red-600/15 has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white">
-        <input type="checkbox" value="${s.id}" data-pick class="sr-only">${s.short}
-      </label>`).join('');
-
-    $('#fClass').innerHTML = Object.entries(CLASSES).map(([k, c]) => `<option value="${k}">${k} — ${c.name}</option>`).join('');
-
-    $$('[data-lamps]').forEach(box => {
-      box.innerHTML = Array.from({ length: 4 }, (_, i) => `<i class="lamp" ${i < box.dataset.lamps ? 'data-lit' : ''}></i>`).join('');
-    });
-
-    /* ---------- Стан → екран ---------- */
-    // Зміна класу: картки послуг лишаються на місці, змінюються тільки числа
-    function renderClass() {
-      $$('[data-class-switcher] input').forEach(i => { i.checked = i.value === state.cls; });
-      $('#fClass').value = state.cls;
-      $$('[data-price-of]').forEach(el => setNumber(el, priceOf(byId(el.dataset.priceOf))));
-      renderTotal();
-    }
-
-    // Зміна вибраних послуг
-    function renderPicks() {
-      $$('[data-pick]').forEach(i => { i.checked = state.picked.has(i.value); });
-      const n = state.picked.size;
-      $('#fSum').hidden = n === 0;
-      $('#calcBar').dataset.active = n > 0;
-      $('#calcTransfer').disabled = n === 0;
-      renderTotal();
-    }
-
-    function renderTotal() {
-      const n = state.picked.size, sum = total();
-      const count = `${n} ${plural(n, 'послуга', 'послуги', 'послуг')}`;
-      setNumber($('#calcTotal'), sum);
-      setNumber($('#fTotal'), sum);
-      $('#calcNote').textContent = n
-        ? `Клас ${state.cls}, ${count}: ${pickedList().map(s => s.short.toLowerCase().replace('9h', '9H')).join(', ')}`
-        : 'Позначте послуги у списку';
-      $('#fSumLabel').textContent = n ? `Орієнтовно, ${count}` : 'Не обрали послугу? Підберемо під час огляду';
-      $('#calcLive').textContent = n ? `Орієнтовна сума комплексу: ${fmt(sum)} грн, ${count}` : '';
-    }
-
-    function setClass(cls) { state.cls = cls; renderClass(); }
-
-    document.addEventListener('change', e => {
-      if (!e.target.matches('[data-pick]')) return;
-      state.picked[e.target.checked ? 'add' : 'delete'](e.target.value);
-      renderPicks();
-    });
-    $('#fClass').addEventListener('change', e => setClass(e.target.value));
-
-    $('#filters').addEventListener('click', e => {
-      const btn = e.target.closest('[data-cat]');
-      if (!btn) return;
-      state.cat = btn.dataset.cat;
-      $$('#filters [data-cat]').forEach(b => b.setAttribute('aria-pressed', b === btn));
-      $$('#serviceList > li').forEach(li => { li.hidden = state.cat !== 'all' && li.dataset.cat !== state.cat; });
-    });
-
-    $('#calcClear').addEventListener('click', () => { state.picked.clear(); renderPicks(); });
-    $('#calcTransfer').addEventListener('click', () => {
-      goTo('#booking');
-      // На телефоні не відкриваємо клавіатуру без потреби
-      if (matchMedia('(pointer: fine)').matches) $('#fName').focus({ preventScroll: true });
-    });
-
-    /* ---------- Мобільне меню ---------- */
-    const menu = $('#mobileMenu'), menuBtn = $('#menuBtn');
-    function toggleMenu(open) {
-      menu.classList.toggle('hidden', !open);
-      menuBtn.setAttribute('aria-expanded', open);
-      $('#menuIcon').setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16');
-    }
-    menuBtn.addEventListener('click', () => toggleMenu(menu.classList.contains('hidden')));
-    menu.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !menu.classList.contains('hidden')) { toggleMenu(false); menuBtn.focus(); }
-    });
-
-    /* ---------- Стартові вогні ---------- */
-    (() => {
-      const lamps = $$('.lamp[data-lit]');
-      const light = () => lamps.forEach((l, i) => setTimeout(() => l.classList.add('is-on'), reduceMotion ? 0 : i * 110));
-      if (!('IntersectionObserver' in window)) return light();
-      const io = new IntersectionObserver(entries => {
-        if (entries.some(en => en.isIntersecting)) { io.disconnect(); light(); }
-      }, { threshold: 0.35 });
-      io.observe($('#steps'));
-    })();
-
-    /* ---------- Вікна ---------- */
-    const lockScroll = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
-    $$('dialog').forEach(d => d.addEventListener('close', () => lockScroll(false)));
-
-    const lb = $('#lightbox'), works = $$('[data-work]');
-    let lbIndex = 0;
-    function showWork(i) {
-      lbIndex = (i + works.length) % works.length;
-      const w = works[lbIndex], src = $('img', w), img = $('#lbImg');
-      $('#lbMissing').classList.replace('grid', 'hidden');
-      img.hidden = false;
-      img.src = src.getAttribute('src');
-      img.alt = src.alt;
-      $('#lbTitle').textContent = $('[data-open]', w).textContent;
-      $('#lbDesc').textContent = $('[data-desc]', w).textContent;
-      $('#lbCount').textContent = `${lbIndex + 1} / ${works.length}`;
-    }
-    $('#lbImg').addEventListener('error', e => {
-      e.target.hidden = true;
-      $('#lbMissing').classList.replace('hidden', 'grid');
-    });
-    works.forEach((w, i) => $('[data-open]', w).addEventListener('click', () => {
-      showWork(i); lb.showModal(); lockScroll(true);
-    }));
-    $('#lbPrev').addEventListener('click', () => showWork(lbIndex - 1));
-    $('#lbNext').addEventListener('click', () => showWork(lbIndex + 1));
-    $('#lbClose').addEventListener('click', () => lb.close());
-    $('#lbStage').addEventListener('click', e => { if (e.target.id === 'lbStage') lb.close(); });
-    lb.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') showWork(lbIndex - 1);
-      if (e.key === 'ArrowRight') showWork(lbIndex + 1);
-    });
-    let touchX = null;
-    $('#lbStage').addEventListener('touchstart', e => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-    $('#lbStage').addEventListener('touchend', e => {
-      if (touchX === null) return;
-      const dx = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(dx) > 50) showWork(lbIndex + (dx < 0 ? 1 : -1));
-      touchX = null;
-    });
-    $('#lbBook').addEventListener('click', () => {
-      works[lbIndex].dataset.services.split(',').forEach(id => state.picked.add(id.trim()));
-      renderPicks();
-      lb.close();
-      lockScroll(false);
-      requestAnimationFrame(() => goTo('#booking'));
-    });
-
-    /* ---------- Маска телефону: +38 (0__) ___-__-__ ---------- */
-    const phone = $('#fPhone');
-    // Повертає до 9 цифр після +380
-    function localDigits(raw) {
-      let d = raw.replace(/\D/g, '');
-      if (raw.trim().startsWith('+')) d = d.replace(/^3?8?0?/, '');
-      d = d.replace(/^380/, '').replace(/^80(?=[1-9])/, '').replace(/^0+/, '');
-      return d.slice(0, 9);
-    }
-    function formatPhone(d) {
-      let out = '+38 (0' + d.slice(0, 2);
-      if (d.length >= 2) out += ') ';
-      out += d.slice(2, 5);
-      if (d.length > 5) out += '-' + d.slice(5, 7);
-      if (d.length > 7) out += '-' + d.slice(7, 9);
-      return out;
-    }
-    // Позиція курсора після n-ї цифри номера
-    function caretAfter(n) {
-      const v = phone.value;
-      if (n >= localDigits(v).length) return v.length;
-      let pos = 6;
-      for (let seen = 0; pos < v.length && seen < n; pos++) if (/\d/.test(v[pos])) seen++;
-      return pos;
-    }
-    function applyPhone(d, caretDigits) {
-      phone.value = formatPhone(d);
-      const pos = caretAfter(caretDigits);
-      if (document.activeElement === phone) phone.setSelectionRange(pos, pos);
-    }
-    phone.addEventListener('focus', () => { if (!phone.value) setTimeout(() => { if (!phone.value) applyPhone('', 0); }); });
-    phone.addEventListener('blur', () => { if (!localDigits(phone.value)) phone.value = ''; });
-    phone.addEventListener('input', () => {
-      const before = localDigits(phone.value.slice(0, phone.selectionStart)).length;
-      applyPhone(localDigits(phone.value), before);
-      if (phone.getAttribute('aria-invalid') === 'true' && localDigits(phone.value).length === 9) setError(phone, '');
-    });
-    phone.addEventListener('keydown', e => {
-      if (e.key !== 'Backspace' || phone.selectionStart !== phone.selectionEnd) return;
-      // Backspace одразу після дужки чи дефіса видаляє цифру перед ними
-      const pos = phone.selectionStart;
-      if (pos > 6 && /\D/.test(phone.value[pos - 1])) {
-        e.preventDefault();
-        const n = localDigits(phone.value.slice(0, pos)).length, d = localDigits(phone.value);
-        if (n > 0) applyPhone(d.slice(0, n - 1) + d.slice(n), n - 1);
-      }
-    });
-    phone.addEventListener('paste', e => {
-      const d = localDigits((e.clipboardData || window.clipboardData).getData('text'));
-      if (d.length === 9) { e.preventDefault(); applyPhone(d, 9); setError(phone, ''); }
-    });
-
-    /* ---------- Форма ---------- */
-    const form = $('#bookingForm'), nameInput = $('#fName');
-    function setError(input, msg) {
-      const box = $('#' + input.id + 'Err');
-      input.setAttribute('aria-invalid', Boolean(msg));
-      box.textContent = msg;
-      box.classList.toggle('hidden', !msg);
-    }
-    nameInput.addEventListener('input', () => { if (nameInput.value.trim().length >= 2) setError(nameInput, ''); });
-
-    function validate() {
-      const left = 9 - localDigits(phone.value).length;
-      setError(nameInput, nameInput.value.trim().length < 2 ? "Вкажіть ваше ім'я" : '');
-      setError(phone, left === 9 ? 'Вкажіть номер телефону' : left > 0 ? `Не вистачає ${left} ${plural(left, 'цифри', 'цифр', 'цифр')}` : '');
-      const bad = $('[aria-invalid="true"]', form);
-      if (bad) bad.focus();
-      return !bad;
-    }
-
-    async function sendToTelegram(text) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 12000);
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          body: new URLSearchParams({ chat_id: TELEGRAM_CHAT_ID, text }),
-          signal: ctrl.signal
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.description || 'Telegram error');
-      } finally { clearTimeout(timer); }
-    }
-
-    function showResult(order, demo) {
-      $('#resTitle').textContent = demo ? 'Демо: заявку не надіслано' : 'Заявку надіслано';
-      $('#resText').textContent = demo
-        ? 'Так виглядатиме підтвердження. Щоб записатися зараз, зателефонуйте нам.'
-        : `${order.name}, дякуємо! Зателефонуємо, щоб погодити час візиту.`;
-      const rows = [
-        ["Ім'я", order.name],
-        ['Телефон', order.phone],
-        ['Клас авто', order.cls],
-        ['Послуги', order.items.length ? order.items.map(s => s.name).join(', ') : 'Підбір під час огляду']
+      /* ============================================================
+         2. ПОСЛУГИ ТА ЦІНИ, грн
+         Ціни «від» для кожного класу авто. null означає «За запитом».
+         ============================================================ */
+      const services = [
+        {
+          id: 'interior',
+          name: 'Комплексна хімчистка салону',
+          shortName: 'Хімчистка салону',
+          description: 'Глибоке очищення сидінь, стелі, килимового покриття, пластику та багажника.',
+          prices: { S: 3500, M: 4200, L: 5075 }
+        },
+        {
+          id: 'polish',
+          name: 'Відновлювальне полірування кузова',
+          shortName: 'Полірування кузова',
+          description: 'Видалення подряпин, павутиння та помутнінь лаку для дзеркального блиску.',
+          prices: { S: 5000, M: 6000, L: 7250 }
+        },
+        {
+          id: 'ceramic',
+          name: 'Нанесення керамічного покриття 9H',
+          shortName: 'Кераміка 9H',
+          description: 'Стійкий захист ЛФП від реагентів та вигорання з гідрофобним ефектом.',
+          prices: { S: 6500, M: 7800, L: 9425 }
+        },
+        {
+          id: 'engine',
+          name: 'Детейлінг моторного відсіку',
+          shortName: 'Моторний відсік',
+          description: 'Безпечне очищення двигуна діелектричними складами з консервацією.',
+          prices: { S: 900, M: 1080, L: 1305 }
+        },
+        {
+          id: 'wash',
+          name: '3-фазна детейлінг-мийка + віск',
+          shortName: 'Мийка + віск',
+          description: 'Делікатне очищення кузова, дисків, арок, прибирання салону та захист воском.',
+          prices: { S: 850, M: 1020, L: 1235 }
+        },
+        {
+          id: 'lights',
+          name: 'Полірування та реставрація фар',
+          shortName: 'Полірування фар',
+          description: 'Відновлення прозорості оптики та захист від піскострую.',
+          prices: { S: 1000, M: 1200, L: 1450 }
+        },
+        {
+          id: 'ozone',
+          name: 'Озонація та антибактеріальна обробка',
+          shortName: 'Озонація',
+          description: 'Повне усунення неприємних запахів у салоні та системі кондиціонування.',
+          prices: { S: 700, M: 840, L: 1015 }
+        },
+        {
+          id: 'rain',
+          name: 'Покриття скла Антидощ',
+          shortName: 'Антидощ',
+          description: 'Покращення видимості під час дощу та легке очищення скла.',
+          prices: { S: 800, M: 960, L: 1160 }
+        }
       ];
-      if (order.items.length) rows.push(['Орієнтовна сума', `від ${fmt(order.sum)} грн`]);
-      $('#resList').replaceChildren(...rows.map(([k, v]) => {
-        const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-        row.className = 'flex justify-between gap-6 py-3';
-        dt.className = 'shrink-0 text-steel';
-        dd.className = 'min-w-0 break-words text-right font-medium';
-        dt.textContent = k; dd.textContent = v;
-        row.append(dt, dd);
-        return row;
-      }));
-      $('#result').showModal();
-      lockScroll(true);
-    }
-    $('#resClose').addEventListener('click', () => $('#result').close());
 
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const errBox = $('#formErr'), btn = $('#submitBtn');
-      errBox.classList.add('hidden');
-      if (!validate() || form.elements.website.value) return;
-
-      const order = {
-        name: nameInput.value.trim(),
-        phone: phone.value,
-        cls: `${state.cls} — ${CLASSES[state.cls].name}`,
-        items: pickedList(),
-        sum: total()
+      /* ============================================================
+         3. КЛАСИ АВТО
+         ============================================================ */
+      const vehicleClasses = {
+        S: 'Седан / Хетчбек',
+        M: 'Кросовер / Універсал',
+        L: 'Позашляховик / Мінівен'
       };
-      const demo = !TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID;
 
-      if (!demo) {
-        const text = [
-          'Нова заявка з сайту Pit_Stop Lviv',
-          '',
-          `Ім'я: ${order.name}`,
-          `Телефон: ${order.phone}`,
-          `Клас авто: ${order.cls}`,
-          '',
-          order.items.length ? 'Послуги:' : 'Послуги: потрібен підбір',
-          ...order.items.map(s => `• ${s.name}: від ${fmt(priceOf(s))} грн`),
-          ...(order.items.length ? ['', `Орієнтовна сума: від ${fmt(order.sum)} грн`] : [])
-        ].join('\n');
+      /* ============================================================
+         4. СПІЛЬНИЙ СТАН КАЛЬКУЛЯТОРА І ФОРМИ
+         ============================================================ */
+      const state = {
+        vehicleClass: 'S',
+        selectedServices: new Set()
+      };
 
-        btn.disabled = true;
-        btn.textContent = 'Надсилаємо…';
-        try {
-          await sendToTelegram(text);
-        } catch (err) {
-          console.error('Telegram:', err);
-          errBox.textContent = 'Заявку не вдалося надіслати. Перевірте інтернет і спробуйте ще раз або зателефонуйте: +38 (068) 790-42-69.';
-          errBox.classList.remove('hidden');
-          return;
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'Записатися';
+      /* ============================================================
+         5. ПОСИЛАННЯ НА ЕЛЕМЕНТИ
+         ============================================================ */
+      const byId = (id) => document.getElementById(id);
+
+      const dom = {
+        header: byId('siteHeader'),
+        menuButton: byId('menuButton'),
+        mobilePanel: byId('mobilePanel'),
+        navLinks: [...document.querySelectorAll('[data-nav]')],
+        classInputs: [...document.querySelectorAll('input[name="vehicleClass"]')],
+        serviceList: byId('serviceList'),
+        selectedCount: byId('selectedCount'),
+        clearButton: byId('clearSelection'),
+        totalAnnouncement: byId('totalAnnouncement'),
+        bookingChips: byId('bookingChips'),
+        bookingClass: byId('bookingClass'),
+        bookingClassDescription: byId('bookingClassDescription'),
+        form: byId('bookingForm'),
+        nameInput: byId('customerName'),
+        phoneInput: byId('customerPhone'),
+        commentInput: byId('customerComment'),
+        nameError: byId('customerNameError'),
+        phoneError: byId('customerPhoneError'),
+        servicesError: byId('servicesError'),
+        requestDialog: byId('requestDialog'),
+        requestTitle: byId('requestTitle'),
+        requestHint: byId('requestHint'),
+        requestPhone: byId('requestPhone'),
+        requestText: byId('requestText'),
+        submitButton: byId('bookingForm').querySelector('[type="submit"]'),
+        submitLabel: byId('submitLabel'),
+        lightbox: byId('lightbox'),
+        lightboxStage: byId('lightboxStage'),
+        lightboxImage: byId('lightboxImage'),
+        lightboxTitle: byId('lightboxTitle'),
+        lightboxDescription: byId('lightboxDescription'),
+        lightboxCounter: byId('lightboxCounter')
+      };
+
+      // Обидва підсумки (калькулятор і форма) оновлюються з одного розрахунку
+      const totalViews = [...document.querySelectorAll('[data-total]')].map((root) => ({
+        prefix: root.querySelector('[data-total-prefix]'),
+        amount: root.querySelector('[data-total-amount]'),
+        currency: root.querySelector('[data-total-currency]'),
+        note: root.closest('#bookingForm, .price-surface').querySelector('[data-total-note]')
+      }));
+
+      const priceNodes = new Map();
+      const rowControls = new Map();
+      const chipNodes = new Map();
+
+      /* ============================================================
+         6. ФОРМАТУВАННЯ ЦІН
+         ============================================================ */
+      const numberFormatter = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 });
+      const ON_REQUEST = 'За запитом';
+
+      const isPriced = (value) => typeof value === 'number' && Number.isFinite(value);
+      const formatNumber = (value) => numberFormatter.format(value).replace(/\s/g, '\u00A0');
+      const formatPrice = (value) => (isPriced(value) ? formatNumber(value) : ON_REQUEST);
+      const formatPriceLabel = (value) => (isPriced(value) ? `від ${formatNumber(value)} грн` : ON_REQUEST);
+
+      /* ============================================================
+         7. ПЕРЕЛІК ПОСЛУГ: СТВОРЮЄТЬСЯ ОДИН РАЗ
+         ============================================================ */
+      function initializeServices() {
+        const template = byId('serviceRowTemplate');
+        const fragment = document.createDocumentFragment();
+
+        services.forEach((service) => {
+          const item = template.content.cloneNode(true);
+          const row = item.querySelector('.service-row');
+          const input = item.querySelector('input');
+          const name = item.querySelector('.service-name');
+          const description = item.querySelector('.service-desc');
+          const price = item.querySelector('.price');
+          const amount = item.querySelector('.price__num');
+
+          name.textContent = service.name;
+          name.id = `service-name-${service.id}`;
+          description.textContent = service.description;
+          description.id = `service-description-${service.id}`;
+          price.id = `service-price-${service.id}`;
+          amount.dataset.priceId = service.id;
+
+          input.value = service.id;
+          input.setAttribute('aria-labelledby', name.id);
+          input.setAttribute('aria-describedby', `${description.id} ${price.id}`);
+
+          priceNodes.set(service.id, amount);
+          rowControls.set(service.id, { row, input, price });
+          fragment.append(item);
+        });
+
+        dom.serviceList.append(fragment);
+        dom.serviceList.addEventListener('change', (event) => {
+          if (event.target.matches('input[type="checkbox"]')) {
+            toggleService(event.target.value, event.target.checked);
+          }
+        });
+      }
+
+      /* ============================================================
+         8. КНОПКИ ПОСЛУГ У ФОРМІ: СТВОРЮЮТЬСЯ ОДИН РАЗ
+         ============================================================ */
+      function initializeBookingChips() {
+        const template = byId('serviceChipTemplate');
+        const fragment = document.createDocumentFragment();
+
+        services.forEach((service) => {
+          const chip = template.content.cloneNode(true).querySelector('.chip');
+          chip.dataset.serviceId = service.id;
+          chip.querySelector('.chip__text').textContent = service.shortName;
+          chipNodes.set(service.id, chip);
+          fragment.append(chip);
+        });
+
+        dom.bookingChips.append(fragment);
+        dom.bookingChips.addEventListener('click', (event) => {
+          const chip = event.target.closest('.chip');
+          if (chip) toggleService(chip.dataset.serviceId);
+        });
+      }
+
+      /* ============================================================
+         9. СИНХРОНІЗАЦІЯ ВИБОРУ ПОСЛУГ
+         ============================================================ */
+      function toggleService(id, shouldSelect = !state.selectedServices.has(id)) {
+        if (!rowControls.has(id)) return;
+        if (shouldSelect) state.selectedServices.add(id);
+        else state.selectedServices.delete(id);
+        syncServiceControls(id);
+        updateTotals();
+      }
+
+      function syncServiceControls(id) {
+        const selected = state.selectedServices.has(id);
+        const { row, input } = rowControls.get(id);
+        input.checked = selected;
+        row.classList.toggle('is-selected', selected);
+        chipNodes.get(id).setAttribute('aria-pressed', String(selected));
+        if (state.selectedServices.size > 0) setError(dom.servicesError, '');
+      }
+
+      function clearSelection() {
+        state.selectedServices.clear();
+        services.forEach((service) => syncServiceControls(service.id));
+        updateTotals();
+      }
+
+      /* ============================================================
+         10. КЛАС АВТО ТА ЦІНИ: ЗМІНЮЄТЬСЯ ЛИШЕ ТЕКСТ ЧИСЕЛ
+         ============================================================ */
+      function setVehicleClass(vehicleClass) {
+        if (!(vehicleClass in vehicleClasses)) return;
+        state.vehicleClass = vehicleClass;
+        dom.classInputs.forEach((input) => { input.checked = input.value === vehicleClass; });
+        updatePrices();
+      }
+
+      function updatePrices() {
+        services.forEach((service) => {
+          const value = service.prices[state.vehicleClass];
+          priceNodes.get(service.id).textContent = formatPrice(value);
+          rowControls.get(service.id).price.classList.toggle('is-on-request', !isPriced(value));
+        });
+        updateTotals();
+        updateBookingClassLabel();
+      }
+
+      function updateBookingClassLabel() {
+        dom.bookingClass.textContent = state.vehicleClass;
+        dom.bookingClassDescription.textContent = vehicleClasses[state.vehicleClass];
+      }
+
+      /* ============================================================
+         11. ПІДСУМОК
+         ============================================================ */
+      const getSelectedServices = () => services.filter((service) => state.selectedServices.has(service.id));
+
+      function calculateTotal() {
+        const selected = getSelectedServices();
+        const priced = selected.map((service) => service.prices[state.vehicleClass]).filter(isPriced);
+        return {
+          count: selected.length,
+          sum: priced.reduce((sum, value) => sum + value, 0),
+          hasPriced: priced.length > 0,
+          hasOnRequest: priced.length < selected.length
+        };
+      }
+
+      function formatTotal(total) {
+        if (total.count === 0) return '0\u00A0грн';
+        return total.hasPriced ? `від ${formatNumber(total.sum)} грн` : ON_REQUEST;
+      }
+
+      let announcementTimer = 0;
+
+      function updateTotals() {
+        const total = calculateTotal();
+        const onlyOnRequest = total.count > 0 && !total.hasPriced;
+
+        totalViews.forEach((view) => {
+          view.prefix.hidden = !total.hasPriced;
+          view.amount.textContent = onlyOnRequest ? ON_REQUEST : formatNumber(total.sum);
+          view.currency.hidden = onlyOnRequest;
+          view.note.hidden = !(total.hasPriced && total.hasOnRequest);
+        });
+        dom.selectedCount.textContent = String(total.count);
+
+        // Програма зчитування з екрана чує лише підсумок, а не кожну зміну ціни
+        clearTimeout(announcementTimer);
+        announcementTimer = setTimeout(() => {
+          const message = `Обрано послуг: ${total.count}. Орієнтовна вартість: ${formatTotal(total)}.`;
+          if (isReady && dom.totalAnnouncement.textContent !== message) dom.totalAnnouncement.textContent = message;
+        }, 400);
+      }
+
+      /* ============================================================
+         12. НАВІГАЦІЯ
+         ============================================================ */
+      const desktopQuery = window.matchMedia('(min-width: 1024px)');
+
+      function setMenuOpen(isOpen) {
+        dom.mobilePanel.hidden = !isOpen;
+        dom.menuButton.setAttribute('aria-expanded', String(isOpen));
+        dom.menuButton.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
+      }
+
+      function initializeNavigation() {
+        const isMenuOpen = () => !dom.mobilePanel.hidden;
+
+        dom.menuButton.addEventListener('click', () => setMenuOpen(!isMenuOpen()));
+        dom.mobilePanel.addEventListener('click', (event) => {
+          if (event.target.closest('a')) setMenuOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && isMenuOpen()) {
+            setMenuOpen(false);
+            dom.menuButton.focus();
+          }
+        });
+        document.addEventListener('pointerdown', (event) => {
+          if (isMenuOpen() && !dom.header.contains(event.target)) setMenuOpen(false);
+        });
+        dom.header.addEventListener('focusout', (event) => {
+          if (isMenuOpen() && event.relatedTarget && !dom.header.contains(event.relatedTarget)) setMenuOpen(false);
+        });
+        desktopQuery.addEventListener('change', () => setMenuOpen(false));
+
+        // Позначка активного розділу в меню
+        if ('IntersectionObserver' in window) {
+          const visible = new Set();
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) visible.add(entry.target.id);
+              else visible.delete(entry.target.id);
+            });
+            dom.navLinks.forEach((link) => {
+              if (visible.has(link.dataset.nav)) link.setAttribute('aria-current', 'true');
+              else link.removeAttribute('aria-current');
+            });
+          }, { rootMargin: '-45% 0px -54% 0px' });
+          dom.navLinks.forEach((link) => observer.observe(byId(link.dataset.nav)));
         }
       }
 
-      showResult(order, demo);
-      if (!demo) { form.reset(); state.picked.clear(); renderClass(); renderPicks(); }
-    });
+      // Сторінка під відкритим діалогом не прокручується
+      function lockPageScroll() {
+        const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.paddingRight = scrollbar > 0 ? `${scrollbar}px` : '';
+      }
 
-    renderClass();
-    renderPicks();
+      function unlockPageScroll() {
+        document.documentElement.style.overflow = '';
+        document.body.style.paddingRight = '';
+      }
+
+      /* ============================================================
+         13. ПЕРЕГЛЯД ФОТО
+         ============================================================ */
+      const failedPhotos = new Set();
+
+      function initializeLightbox() {
+        const works = [...document.querySelectorAll('[data-work]')].map((button) => {
+          const figure = button.closest('figure');
+          const image = figure.querySelector('img');
+          return {
+            button,
+            src: image.getAttribute('src'),
+            alt: image.alt,
+            title: figure.querySelector('[data-work-title]').textContent,
+            description: figure.querySelector('[data-work-desc]').textContent
+          };
+        });
+        const pad = (number) => String(number).padStart(2, '0');
+        let currentIndex = 0;
+        let openedBy = null;
+        let touchStart = null;
+
+        function showPhoto(index) {
+          currentIndex = (index + works.length) % works.length;
+          const work = works[currentIndex];
+          const isMissing = failedPhotos.has(work.src);
+          dom.lightboxStage.classList.toggle('is-missing', isMissing);
+          dom.lightboxImage.hidden = isMissing;
+          if (!isMissing) {
+            dom.lightboxImage.src = work.src;
+            dom.lightboxImage.alt = work.alt;
+          }
+          dom.lightboxTitle.textContent = work.title;
+          dom.lightboxDescription.textContent = work.description;
+          dom.lightboxCounter.textContent = `${pad(currentIndex + 1)} / ${pad(works.length)}`;
+        }
+
+        works.forEach((work, index) => {
+          work.button.addEventListener('click', () => {
+            openedBy = work.button;
+            showPhoto(index);
+            lockPageScroll();
+            dom.lightbox.showModal();
+            byId('lightboxClose').focus({ preventScroll: true });
+          });
+        });
+
+        dom.lightboxImage.addEventListener('error', () => {
+          failedPhotos.add(works[currentIndex].src);
+          dom.lightboxImage.hidden = true;
+          dom.lightboxStage.classList.add('is-missing');
+        });
+
+        byId('lightboxPrev').addEventListener('click', () => showPhoto(currentIndex - 1));
+        byId('lightboxNext').addEventListener('click', () => showPhoto(currentIndex + 1));
+        byId('lightboxClose').addEventListener('click', () => dom.lightbox.close());
+
+        dom.lightbox.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(currentIndex - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(currentIndex + 1); }
+        });
+
+        dom.lightboxStage.addEventListener('touchstart', (event) => {
+          touchStart = event.touches.length === 1
+            ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+            : null;
+        }, { passive: true });
+        dom.lightboxStage.addEventListener('touchend', (event) => {
+          if (!touchStart) return;
+          const deltaX = event.changedTouches[0].clientX - touchStart.x;
+          const deltaY = event.changedTouches[0].clientY - touchStart.y;
+          touchStart = null;
+          if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+            showPhoto(currentIndex + (deltaX < 0 ? 1 : -1));
+          }
+        });
+
+        dom.lightbox.addEventListener('close', () => {
+          unlockPageScroll();
+          if (openedBy) openedBy.focus({ preventScroll: true });
+          openedBy = null;
+        });
+      }
+
+      /* ============================================================
+         14. ПЕРЕВІРКА ФОРМИ
+         ============================================================ */
+      const errorTemplate = byId('fieldErrorTemplate');
+
+      function setError(container, message, input = null) {
+        if (input) {
+          if (message) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        }
+        if (!message) {
+          container.replaceChildren();
+          return;
+        }
+        const current = container.querySelector('.field-error span');
+        if (current) {
+          current.textContent = message;
+          return;
+        }
+        const error = errorTemplate.content.cloneNode(true);
+        error.querySelector('span').textContent = message;
+        container.replaceChildren(error);
+      }
+
+      // Повертає +380XXXXXXXXX або null, якщо номер неповний чи помилковий
+      function normalizePhone(rawValue) {
+        const value = rawValue
+          .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
+          .trim()
+          .replace(/^tel:/i, '');
+        if (/[^\d\s()+.\-\u2010-\u2015]/.test(value)) return null;
+
+        let digits = value.replace(/\D/g, '');
+        if (digits.startsWith('00380')) digits = digits.slice(2);
+
+        let local = '';
+        if (digits.length === 13 && digits.startsWith('3800')) local = digits.slice(4);
+        else if (digits.length === 12 && digits.startsWith('380')) local = digits.slice(3);
+        else if (digits.length === 11 && digits.startsWith('80')) local = digits.slice(2);
+        else if (digits.length === 10 && digits.startsWith('0')) local = digits.slice(1);
+        else if (digits.length === 9) local = digits;
+
+        return /^[1-9]\d{8}$/.test(local) ? `+380${local}` : null;
+      }
+
+      const formatPhone = (phone) =>
+        phone.replace(/^\+380(\d{2})(\d{3})(\d{2})(\d{2})$/, '+38 (0$1) $2-$3-$4');
+
+      const isNameValid = () => {
+        const value = dom.nameInput.value.trim();
+        return value.length >= 2 && /\p{L}/u.test(value);
+      };
+
+      function validateBookingForm() {
+        const nameIsValid = isNameValid();
+        const phoneIsValid = normalizePhone(dom.phoneInput.value) !== null;
+        const servicesAreValid = state.selectedServices.size > 0;
+
+        setError(dom.nameError, nameIsValid ? '' : 'Введіть своє ім’я.', dom.nameInput);
+        setError(dom.phoneError, phoneIsValid ? '' : 'Перевірте номер телефону.', dom.phoneInput);
+        setError(dom.servicesError, servicesAreValid ? '' : 'Оберіть хоча б одну послугу.');
+
+        if (!nameIsValid) dom.nameInput.focus();
+        else if (!phoneIsValid) dom.phoneInput.focus();
+        else if (!servicesAreValid) chipNodes.get(services[0].id).focus();
+
+        return nameIsValid && phoneIsValid && servicesAreValid;
+      }
+
+      /* ============================================================
+         15. ТЕКСТ ЗАЯВКИ ДЛЯ TELEGRAM
+         ============================================================ */
+      function prepareBookingRequest() {
+        const total = calculateTotal();
+        const comment = dom.commentInput.value.trim();
+        const lines = [
+          `Нова заявка | ${business.name}`,
+          '',
+          `Ім’я: ${dom.nameInput.value.trim()}`,
+          `Телефон: ${normalizePhone(dom.phoneInput.value)}`,
+          `Клас авто: ${state.vehicleClass} (${vehicleClasses[state.vehicleClass]})`,
+          '',
+          'Послуги:',
+          ...getSelectedServices().map((service) =>
+            `– ${service.name}: ${formatPriceLabel(service.prices[state.vehicleClass])}`),
+          '',
+          `Орієнтовна вартість: ${formatTotal(total)}`
+        ];
+        if (total.hasPriced && total.hasOnRequest) lines.push('Частина послуг: ціна за запитом');
+        if (comment) lines.push(`Коментар: ${comment}`);
+        return lines.join('\n').replace(/\u00A0/g, ' ');
+      }
+
+      /* ============================================================
+         16. НАДСИЛАННЯ ЗАЯВКИ
+         Поки в TELEGRAM_CONFIG немає справжніх даних, сторінка працює
+         в демо-режимі: показує текст заявки й нічого не надсилає.
+         ============================================================ */
+      const requestViews = {
+        demo: {
+          title: 'Заявку сформовано!',
+          hint: 'Після підключення вашого Telegram-бота менеджер отримуватиме такі заявки миттєво.',
+          showSummary: true,
+          showPhone: false
+        },
+        sent: {
+          title: 'Заявку успішно надіслано!',
+          hint: 'Менеджер зв’яжеться з вами найближчим часом.',
+          showSummary: false,
+          showPhone: false
+        },
+        failed: {
+          title: 'Не вдалося надіслати заявку',
+          hint: 'Перевірте з’єднання з інтернетом і спробуйте ще раз або зателефонуйте нам:',
+          showSummary: false,
+          showPhone: true
+        }
+      };
+
+      const isConfigured = (value, placeholder) => value.trim() !== '' && value.trim() !== placeholder;
+      const isTelegramConnected = () =>
+        isConfigured(String(TELEGRAM_CONFIG.BOT_TOKEN), 'YOUR_BOT_TOKEN_HERE') &&
+        isConfigured(String(TELEGRAM_CONFIG.CHAT_ID), 'YOUR_CHAT_ID_HERE');
+
+      async function sendToTelegram(text) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(`https://api.telegram.org/bot${String(TELEGRAM_CONFIG.BOT_TOKEN).trim()}/sendMessage`, {
+            method: 'POST',
+            body: new URLSearchParams({ chat_id: String(TELEGRAM_CONFIG.CHAT_ID).trim(), text }),
+            signal: controller.signal
+          });
+          const result = await response.json();
+          return response.ok && result.ok === true;
+        } catch (error) {
+          return false;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function showRequestResult(view, summary) {
+        dom.requestTitle.textContent = view.title;
+        dom.requestHint.textContent = view.hint;
+        dom.requestPhone.hidden = !view.showPhone;
+        dom.requestText.textContent = view.showSummary ? summary : '';
+        dom.requestText.hidden = !view.showSummary;
+        lockPageScroll();
+        dom.requestDialog.showModal();
+        dom.requestDialog.scrollTop = 0;
+        dom.requestTitle.focus({ preventScroll: true });
+      }
+
+      let isSending = false;
+
+      function setSending(value) {
+        isSending = value;
+        dom.submitButton.setAttribute('aria-busy', String(value));
+        dom.submitLabel.textContent = value ? 'Надсилаємо заявку…' : 'Надіслати заявку';
+      }
+
+      async function submitBookingRequest() {
+        if (isSending || !validateBookingForm()) return;
+        dom.phoneInput.value = formatPhone(normalizePhone(dom.phoneInput.value));
+        const summary = prepareBookingRequest();
+
+        if (!isTelegramConnected()) {
+          showRequestResult(requestViews.demo, summary);
+          return;
+        }
+
+        setSending(true);
+        const isSent = await sendToTelegram(summary);
+        setSending(false);
+        if (isSent) {
+          dom.form.reset();
+          clearSelection();
+        }
+        showRequestResult(isSent ? requestViews.sent : requestViews.failed, summary);
+      }
+
+      function initializeBookingForm() {
+        dom.form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          submitBookingRequest();
+        });
+
+        dom.nameInput.addEventListener('input', () => {
+          if (dom.nameInput.hasAttribute('aria-invalid') && isNameValid()) setError(dom.nameError, '', dom.nameInput);
+        });
+        dom.phoneInput.addEventListener('input', () => {
+          if (dom.phoneInput.hasAttribute('aria-invalid') && normalizePhone(dom.phoneInput.value)) {
+            setError(dom.phoneError, '', dom.phoneInput);
+          }
+        });
+        // Номер набуває звичного вигляду після введення, тож редагувати його нічого не заважає
+        dom.phoneInput.addEventListener('blur', () => {
+          const phone = normalizePhone(dom.phoneInput.value);
+          if (phone) dom.phoneInput.value = formatPhone(phone);
+        });
+
+        byId('requestClose').addEventListener('click', () => dom.requestDialog.close());
+        dom.requestDialog.addEventListener('close', () => {
+          unlockPageScroll();
+          dom.submitButton.focus({ preventScroll: true });
+        });
+      }
+
+      /* ============================================================
+         17. ФОТО, ЯКІ НЕ ЗАВАНТАЖИЛИСЯ
+         ============================================================ */
+      function initializePhotoFallbacks() {
+        document.querySelectorAll('[data-photo]').forEach((frame) => {
+          const image = frame.querySelector('img');
+          const markMissing = () => {
+            failedPhotos.add(image.getAttribute('src'));
+            frame.classList.add('is-missing');
+          };
+          if (image.complete && image.naturalWidth === 0) markMissing();
+          else image.addEventListener('error', markMissing, { once: true });
+        });
+      }
+
+      /* ============================================================
+         18-19. ЗАПУСК
+         ============================================================ */
+      let isReady = false;
+
+      function initialize() {
+        document.querySelectorAll('[data-link]').forEach((link) => {
+          link.href = business.links[link.dataset.link];
+        });
+        document.querySelectorAll('[data-class-description]').forEach((node) => {
+          node.textContent = vehicleClasses[node.dataset.classDescription];
+        });
+        byId('currentYear').textContent = String(new Date().getFullYear());
+
+        initializeServices();
+        initializeBookingChips();
+        setVehicleClass(state.vehicleClass);
+
+        dom.classInputs.forEach((input) => {
+          input.addEventListener('change', () => setVehicleClass(input.value));
+        });
+        dom.clearButton.addEventListener('click', clearSelection);
+
+        initializeNavigation();
+        initializePhotoFallbacks();
+        initializeLightbox();
+        initializeBookingForm();
+
+        if (window.lucide) window.lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+        clearTimeout(announcementTimer);
+        isReady = true;
+      }
+
+      initialize();
+    })();
   </script>
 </body>
 </html>
